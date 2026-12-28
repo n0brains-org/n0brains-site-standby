@@ -23,7 +23,8 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Keep search engines out while this is only the standby
         if: vars.LIVE != '1'
-        run: printf 'User-agent: *\nDisallow: /\n' > site/robots.txt
+        run: |
+          printf 'User-agent: *\nDisallow: /\n' > site/robots.txt
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
