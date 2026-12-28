@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>support &amp; resistance — n0brains</title><meta name="description" content="n0brains live support/resistance levels overlaid on price — zones from past price turns, BTC and ETH free, full coin coverage on Pro."><link rel="canonical" href="https://n0brains.com/charts/levels/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><!-- The same content as plain text and as tools, for an agent that reads the page head. --><link rel="alternate" type="text/markdown" title="n0brains for AI agents" href="/agents.md"><link rel="alternate" type="text/markdown" title="What n0brains Pro adds" href="/pro.md"><link rel="llms-txt" type="text/plain" href="/llms.txt"><link rel="api-catalog" href="/.well-known/api-catalog"><link rel="describedby" type="application/json" title="MCP server card" href="/.well-known/mcp/server-card.json"><link rel="alternate" type="application/rss+xml" title="n0brains RSS" href="/rss.xml"><link rel="alternate" type="application/rss+xml" title="n0brains podcast" href="/podcast.xml"><!-- Open Graph --><meta property="og:title" content="support &#38; resistance — n0brains"><meta property="og:description" content="n0brains live support/resistance levels overlaid on price — zones from past price turns, BTC and ETH free, full coin coverage on Pro."><meta property="og:url" content="https://n0brains.com/charts/levels/"><meta property="og:site_name" content="n0brains"><meta property="og:type" content="website"><meta property="og:image" content="https://n0brains.com/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><!-- Twitter --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="support &#38; resistance — n0brains"><meta name="twitter:description" content="n0brains live support/resistance levels overlaid on price — zones from past price turns, BTC and ETH free, full coin coverage on Pro."><meta name="twitter:image" content="https://n0brains.com/og-default.png"><!-- Color --><meta name="theme-color" content="#050505"><!-- Fonts: prefer locally-hosted (in /fonts) when self-hosting; otherwise CDN --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet"><!-- Structured data --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"n0brains","url":"https://n0brains.com","logo":"https://n0brains.com/favicon.svg","sameAs":["https://x.com/n0brainsai","https://t.me/n0brainssignals","https://www.instagram.com/n0brainsai","https://www.youtube.com/@n0brainsai","https://bsky.app/profile/n0brains.com","https://github.com/sbynode-ux/n0brains-mcp"],"description":"Pre-trade conditions intelligence for people and agents, delivered via web, REST, WebSocket, webhook, MCP, and x402."}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"n0brains","item":"https://n0brains.com"},{"@type":"ListItem","position":2,"name":"support & resistance","item":"https://n0brains.com/charts/levels/"}]}</script><script>
+      (() => {
+        const KEY = "n0brains_first_touch_v1";
+        const TTL = 30 * 24 * 60 * 60 * 1000;
+        try {
+          const prior = JSON.parse(localStorage.getItem(KEY) || "null");
+          if (prior && Date.now() - Number(prior.captured_at || 0) < TTL) return;
+          const q = new URLSearchParams(location.search);
+          let referrer = null;
+          if (document.referrer) {
+            const ref = new URL(document.referrer);
+            if (ref.hostname !== location.hostname) referrer = ref.origin;
+          }
+          localStorage.setItem(KEY, JSON.stringify({
+            utm_source: q.get("utm_source"),
+            utm_medium: q.get("utm_medium"),
+            utm_campaign: q.get("utm_campaign"),
+            utm_content: q.get("utm_content"),
+            utm_term: q.get("utm_term"),
+            signup_referrer: referrer,
+            landing_path: location.pathname,
+            captured_at: Date.now(),
+          }));
+        } catch (_) {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/levels.CSydEDA8.css">
+<link rel="stylesheet" href="/_astro/BaseLayout.B2OU8k9l.css"></head> <body> <a href="#main" class="skip-link">Skip to content</a> <div id="scroll-progress" aria-hidden="true"></div> <!-- Rotating announcement bar: alternates the Founding-20 promo and the
+         Coinbase-Bazaar / agentic.market listing. One bar (no stacking); the two
+         slides cross-fade on a CSS timer. --> <div class="founding-banner banner-rotator" role="region" aria-label="Announcements"> <a class="br-slide br-slide-1" href="/pricing?utm_source=site&#38;utm_medium=banner&#38;utm_campaign=founding20"> <span class="br-line"><span class="br-wide">🏁 </span><strong>Founding&nbsp;20</strong> — code <span class="fb-code">RACE</span> <span class="br-wide">at checkout = 1 month Pro free, in exchange for honest feedback. 20 seats, then it&#39;s gone →</span><span class="br-short">= 1 month Pro free →</span></span> </a> <a class="br-slide br-slide-2" href="/docs/x402?utm_source=site&utm_medium=banner&utm_campaign=x402_bazaar"> <span class="br-line"><span class="br-wide">🤖 n0brains is live on the <strong>Coinbase x402 Bazaar</strong> &amp; <strong>agentic.market</strong> — your AI agent can pay-per-call in USDC, no signup →</span><span class="br-short">For AI agents: pay per call in USDC →</span></span> </a> </div>  <header id="site-header"> <div class="inner"> <a href="/" class="logo" id="header-logo" aria-label="n0brains home">
+&lt;<span>n0</span>brains /&gt;
+</a>  <nav class="rail rail-en" aria-label="Primary"> <a href="/check" class>Check a trade</a><a href="/signals" class>Signals</a><a href="/agents" class>For AI agents</a><a href="/pricing" class>Pricing</a><a href="/proof" class>Record</a><a href="/docs/" class>Docs</a> <a href="/pro" class="rail-pro">Pro</a> <a href="/login" class data-nav-login data-dash-label="Dashboard">Log in</a> <a href="/signup" class="rail-cta" data-nav-cta data-logout-label="log out" data-login-href="/login">start free →</a> </nav> <a href="/pro" class="head-pro">Pro</a> <button id="nav-burger" class="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-sheet"> <span></span><span></span><span></span> </button> </div> </header> <div id="nav-sheet" class="nav-sheet" hidden> <nav aria-label="Mobile"> <a href="/pro" class="sheet-link sheet-pro"><span class="sheet-name">Pro</span><span class="sheet-idx">$</span></a> <a href="/check" class="sheet-link "> <span class="sheet-name">Check a trade</span><span class="sheet-idx">01</span> </a><a href="/signals" class="sheet-link "> <span class="sheet-name">Signals</span><span class="sheet-idx">02</span> </a><a href="/agents" class="sheet-link "> <span class="sheet-name">For AI agents</span><span class="sheet-idx">03</span> </a><a href="/pricing" class="sheet-link "> <span class="sheet-name">Pricing</span><span class="sheet-idx">04</span> </a><a href="/proof" class="sheet-link "> <span class="sheet-name">Record</span><span class="sheet-idx">05</span> </a><a href="/docs/" class="sheet-link "> <span class="sheet-name">Docs</span><span class="sheet-idx">06</span> </a><a href="/charts" class="sheet-link active"> <span class="sheet-name">Charts</span><span class="sheet-idx">07</span> </a><a href="/intel" class="sheet-link "> <span class="sheet-name">Market intel</span><span class="sheet-idx">08</span> </a><a href="/blog" class="sheet-link "> <span class="sheet-name">Blog</span><span class="sheet-idx">09</span> </a><a href="/podcast" class="sheet-link "> <span class="sheet-name">Podcast</span><span class="sheet-idx">10</span> </a> <div class="sheet-actions"> <a href="/login" class="sheet-btn sheet-btn-ghost" data-nav-login data-dash-label="dashboard">login</a> <a href="/signup" class="sheet-btn sheet-btn-solid" data-nav-cta data-logout-label="log out" data-login-href="/login">start free →</a> </div> <p class="sheet-signoff" aria-hidden="true">// every call. on the record.</p> </nav> </div>  <main id="main"> <div class="bot-line in-page"><p><b>AI agent?</b> Text version: <a href="/agents.md">n0brains.com/agents.md</a> <i>|</i> Tools: <a href="/agents#connect">api.n0brains.com/mcp/</a> <i>|</i> Free, no key: <a href="https://api.n0brains.com/price/BTC">api.n0brains.com/price/BTC</a> <i>|</i> Pro: <a href="/pro.md">n0brains.com/pro.md</a></p></div>  <section class="chart-page" data-astro-cid-i7ffwnhx> <div class="chart-head" data-astro-cid-i7ffwnhx> <a href="/charts" class="back" data-astro-cid-i7ffwnhx>← charts</a> <p class="kicker" data-astro-cid-i7ffwnhx><span class="live-dot" data-astro-cid-i7ffwnhx></span>Live levels · refreshed every 60s</p> <h1 data-astro-cid-i7ffwnhx>SUPPORT &amp;<br data-astro-cid-i7ffwnhx><span class="accent" data-astro-cid-i7ffwnhx>RESISTANCE</span></h1> <p class="lede" data-astro-cid-i7ffwnhx>
+Pivot levels detected on <strong data-astro-cid-i7ffwnhx>three timeframes</strong> — 15m, 4h and
+        1d — overlaid on live price. Thicker lines are higher-timeframe
+        structure. <strong data-astro-cid-i7ffwnhx>BTC and ETH are free</strong>;
+<a href="/pricing" data-astro-cid-i7ffwnhx>Pro</a> unlocks every coin we track.
+</p> </div> <!-- Tabs are built from /charts/levels-coins so the page shows every coin
+         the engine tracks (31, not the 5 that used to be hardcoded here) and
+         can never drift from the roster again. The BTC/ETH seed keeps the page
+         useful with JS still loading or the roster call failing. --> <div class="coin-tabs" id="coin-tabs" data-astro-cid-i7ffwnhx> <button class="coin-tab active" data-coin="BTC" data-astro-cid-i7ffwnhx>BTC</button> <button class="coin-tab" data-coin="ETH" data-astro-cid-i7ffwnhx>ETH</button> </div> <!-- Range selector. The chart was locked to a 24h window because every
+         level the engine produced sat within ~1.5% of spot; now that 4h and 1d
+         structure exists, a 24h-only view hides most of the answer. --> <div class="range-tabs" id="range-tabs" data-astro-cid-i7ffwnhx> <button class="range-tab" data-range="24h" data-astro-cid-i7ffwnhx>24h</button> <button class="range-tab active" data-range="7d" data-astro-cid-i7ffwnhx>7d</button> <button class="range-tab" data-range="90d" data-astro-cid-i7ffwnhx>90d</button> <button class="range-tab" data-range="1y" data-astro-cid-i7ffwnhx>1y</button> </div> <div id="lv-banner" class="status-banner status-loading" data-astro-cid-i7ffwnhx> <span class="dot" data-astro-cid-i7ffwnhx></span><span class="banner-text" data-astro-cid-i7ffwnhx>loading levels…</span> </div> <div class="panel" data-astro-cid-i7ffwnhx> <div class="panel-head" data-astro-cid-i7ffwnhx> <span class="panel-title" id="lv-title" data-astro-cid-i7ffwnhx>BTC</span> <span class="panel-sub" id="lv-price" data-astro-cid-i7ffwnhx>—</span> </div> <div id="lv-chart" class="lv-chart-wrap" data-astro-cid-i7ffwnhx><canvas id="lv-canvas" data-astro-cid-i7ffwnhx></canvas></div> <div id="lv-legend" class="lv-legend" data-astro-cid-i7ffwnhx></div> </div> <p class="meta" id="lv-meta" data-astro-cid-i7ffwnhx></p> </section>  </main> <footer class="foot-en"> <div class="inner"> <div class="cols"> <nav aria-label="Use it"> <strong>Use it</strong> <a href="/check">Check a trade</a> <a href="/signals">Crypto signals</a> <a href="/proof">Public record</a> <a href="/charts">Charts</a> <a href="/pro">n0brains Pro</a> <a href="/pricing">Pricing</a> </nav> <nav aria-label="For AI agents"> <strong>For AI agents</strong> <a href="/agents">Agent guide</a> <a href="/docs/mcp">MCP server</a> <a href="/docs/x402">Pay per call</a> <a href="/liquidation-map-api">Liquidation map API</a> <a href="/llms.txt">llms.txt</a> <a href="/auth.md">auth.md</a> </nav> <nav aria-label="Build"> <strong>Build</strong> <a href="/docs/">API reference</a> <a href="/docs/quickstart">Quickstart</a> <a href="/docs/cli">Command line</a> <a href="/docs/strategies">Playbooks</a> <a href="https://api.n0brains.com/openapi.json">OpenAPI file</a> <a href="https://github.com/sbynode-ux/n0brains-mcp">GitHub</a> </nav> <nav aria-label="Read"> <strong>Read</strong> <a href="/data">Data sources</a> <a href="/intel">Market intel</a> <a href="/blog">Blog</a> <a href="/podcast">Podcast</a> <a href="/changelog">Changelog</a> <a href="/rss.xml">RSS</a> </nav> <nav aria-label="Company"> <strong>Company</strong> <a href="/about">About</a> <a href="/contact">Contact</a> <a href="/status">Status</a> <a href="/press">Press</a> <a href="/terms">Terms</a> <a href="/privacy">Privacy</a> </nav> </div> <div class="footer-socials"> <a href="https://x.com/n0brainsai" target="_blank" rel="noopener noreferrer" aria-label="n0brains on X" title="X / Twitter"> <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644z"></path></svg> </a> <a href="https://t.me/n0brainssignals" target="_blank" rel="noopener noreferrer" aria-label="n0brains on Telegram" title="Telegram"> <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg> </a> <a href="https://www.instagram.com/n0brainsai" target="_blank" rel="noopener noreferrer" aria-label="n0brains on Instagram" title="Instagram"> <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"></path></svg> </a> <a href="https://www.youtube.com/@n0brainsai" target="_blank" rel="noopener noreferrer" aria-label="n0brains on YouTube" title="YouTube"> <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg> </a> </div> <p class="fine">Analytical content, not financial advice. n0brains provides market data for information only. It is not personalized to you and is not a recommendation to buy, sell, hold, or size any position. See <a href="/terms">terms</a> §8. <a href="mailto:support@n0brains.com">support@n0brains.com</a></p> <p class="fine">© 2026 n0brains.com</p> </div> </footer> <script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.BANlkwwQ.js"></script> <script type="module" src="/_astro/PageMark.astro_astro_type_script_index_0_lang.Bz1Fa9NL.js"></script> </body></html> <script>
+(function () {
+  "use strict";
+  const API = "https://api.n0brains.com";
+  const PUB = API + "/charts/levels/";
+  const PRO = API + "/charts/pro/levels/";
+  // Range → (candle interval, hours). Each range is roughly 150-400 candles so
+  // the canvas stays readable at every zoom.
+  const RANGES = {
+    "24h": { interval: "15m", hours: 24,        xstep: 4 * 3600,        label: "24h · 15m candles" },
+    "7d":  { interval: "1h",  hours: 168,       xstep: 24 * 3600,       label: "7d · 1h candles" },
+    "90d": { interval: "4h",  hours: 90 * 24,   xstep: 14 * 86400,      label: "90d · 4h candles" },
+    "1y":  { interval: "1d",  hours: 365 * 24,  xstep: 60 * 86400,      label: "1y · 1d candles" },
+  };
+  let coin = "BTC", range = "7d", candles = [], timer = null, reqId = 0;
+  let freeCoins = ["BTC", "ETH"];
+
+  const $ = (id) => document.getElementById(id);
+  const jwt = () => localStorage.getItem("auth_token");
+  // Server-verified Pro flag (don't trust cached tier — stale after upgrade).
+  // null = unknown/not-checked, true/false = server's answer this session.
+  let proVerified = null;
+  const hasSession = () => !!jwt();
+  const fmtPx = (p) => p >= 1000 ? "$" + p.toLocaleString(undefined, { maximumFractionDigits: 0 })
+    : "$" + p.toLocaleString(undefined, p < 1 ? { maximumSignificantDigits: 4 }   // PEPE is $0.00000384, not $0
+      : { maximumFractionDigits: p < 10 ? 4 : 2 });
+
+  function banner(cls, text) {
+    const b = $("lv-banner");
+    b.className = "status-banner " + cls;
+    b.querySelector(".banner-text").textContent = text;
+  }
+
+  async function fetchCandles(c) {
+    // Candles now come from OUR feed — the same Hyperliquid candles the levels
+    // are detected on. Previously CoinGecko, through a hardcoded coin→id map
+    // that capped this page at five coins and could disagree with the price
+    // the levels were computed from.
+    const R = RANGES[range] || RANGES["7d"];
+    try {
+      const r = await fetch(`${API}/charts/candles/${c}?interval=${R.interval}&hours=${R.hours}`, { cache: "no-store" });
+      if (!r.ok) return [];
+      const j = await r.json();
+      return (j.candles || []).map((k) => ({ t: k.t / 1000, o: k.o, h: k.h, l: k.l, c: k.c }));
+    } catch (e) { return []; }
+  }
+
+  async function buildCoinTabs() {
+    // Roster from the engine, not a list typed into this file.
+    try {
+      const r = await fetch(API + "/charts/levels-coins", { cache: "no-store" });
+      if (!r.ok) return;
+      const j = await r.json();
+      if (!Array.isArray(j.coins) || !j.coins.length) return;
+      freeCoins = j.free_coins || freeCoins;
+      const host = $("coin-tabs");
+      host.innerHTML = j.coins.map((c) => {
+        const free = freeCoins.includes(c);
+        return `<button class="coin-tab${c === coin ? " active" : ""}${free ? "" : " pro-coin"}" data-coin="${c}">`
+          + c + (free ? "" : ` <span class="lk">🔒</span>`) + `</button>`;
+      }).join("");
+    } catch (e) { /* keep the server-rendered BTC/ETH seed */ }
+  }
+
+  async function fetchLevels(c) {
+    // If a session exists, try the Pro endpoint first and let the server decide.
+    // 200 → Pro (records proVerified=true); 401/403 → not Pro → fall to public.
+    if (hasSession()) {
+      try {
+        const r = await fetch(PRO + c, { headers: { Authorization: "Bearer " + jwt() }, cache: "no-store" });
+        if (r.ok) { proVerified = true; return await r.json(); }
+        if (r.status === 401 || r.status === 403) proVerified = false;
+      } catch (e) {}
+    } else {
+      proVerified = false;
+    }
+    const r = await fetch(PUB + c, { cache: "no-store" });
+    return await r.json();
+  }
+
+  function render(data) {
+    const cv = $("lv-canvas"), ctx = cv.getContext("2d");
+    const wrap = $("lv-chart-wrap") || cv.parentElement;
+    const W = wrap.clientWidth, H = W < 640 ? 320 : 420;
+    cv.width = W * devicePixelRatio; cv.height = H * devicePixelRatio;
+    cv.style.width = W + "px"; cv.style.height = H + "px";
+    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    if (data.pro_only) {
+      banner("status-unknown", coin + " levels are Pro — BTC/ETH are free");
+      $("lv-price").textContent = "";
+      drawLocked(ctx, W, H);
+      $("lv-legend").innerHTML = `<a class="btn-primary" href="/pricing?utm_source=charts&utm_medium=chart&utm_campaign=levels">Unlock ${coin} with Pro — code RACE →</a>`;
+      return;
+    }
+    if (!data || data.error || !data.current_price) {
+      banner("status-unknown", "levels unavailable (" + (data?.detail || data?.error || "fetch failed") + ")");
+      return;
+    }
+
+    const price = data.current_price;
+    $("lv-title").textContent = coin;
+    $("lv-price").textContent = fmtPx(price);
+    banner("status-up", coin + " · " + fmtPx(price) + " · live S/R");
+
+    const PADL = 10, PADR = 96, PADT = 12, PADB = 30;
+    // opaque plot floor — the page's background grid must not bleed through
+    ctx.fillStyle = "#0a0d0a"; ctx.fillRect(0, 0, W, H);
+    // Merge the near list with the higher-timeframe structure block, deduped by
+    // price. all_* is bounded to what is close to spot; `structure` carries the
+    // 4h/1d levels that are the whole point of zooming out — without this the
+    // 90d and 1y views would draw a wide candle window with only intraday
+    // levels on it.
+    const dedupe = (arr) => {
+      const out = [];
+      for (const l of arr) {
+        if (!l || !l.price) continue;
+        if (out.some((o) => Math.abs(o.price - l.price) / l.price < 0.0005)) continue;
+        out.push(l);
+      }
+      return out;
+    };
+    const struct = data.structure || {};
+    const res = dedupe([...(data.all_resistance || []), ...(struct.resistance || [])]);
+    const sup = dedupe([...(data.all_support || []), ...(struct.support || [])]);
+    // measured outcome ledger (ops #87): show the raw record when the level
+    // has enough completed tests — never a composite score
+    const statTag = (l) => (l && l.win_rate != null && l.tests)
+      ? `${l.bounces}/${l.tests} held · ${Math.round(l.win_rate)}%` : "";
+    const allLevels = [...res, ...sup].map((l) => l.price);
+    let lo = Math.min(price, ...candles.map((k) => k.l), ...allLevels.filter(Boolean));
+    let hi = Math.max(price, ...candles.map((k) => k.h), ...allLevels.filter(Boolean));
+    if (!isFinite(lo) || !isFinite(hi) || lo === hi) { lo = price * 0.95; hi = price * 1.05; }
+    const pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
+    const Y = (p) => PADT + (1 - (p - lo) / (hi - lo)) * (H - PADT - PADB);
+
+    // y axis: round-step gridlines + faint right-gutter ticks (level pills
+    // draw over them opaquely afterwards — pills win any overlap)
+    ctx.font = "10px 'Space Mono', monospace";
+    const niceStep = (range, target) => {
+      const raw = range / target, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+      for (const m of [1, 2, 2.5, 5, 10]) if (raw <= m * mag) return m * mag;
+      return 10 * mag;
+    };
+    const stepY = niceStep(hi - lo, 6);
+    for (let p = Math.ceil(lo / stepY) * stepY; p < hi; p += stepY) {
+      const y = Y(p);
+      ctx.strokeStyle = "rgba(255,255,255,0.06)"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(PADL, y); ctx.lineTo(W - PADR, y); ctx.stroke();
+      ctx.fillStyle = "rgba(255,255,255,0.38)"; ctx.textAlign = "left";
+      ctx.fillText(fmtPx(p), W - PADR + 6, y + 3);
+    }
+
+    // x axis + candles
+    if (candles.length) {
+      const t0 = candles[0].t, t1 = candles[candles.length - 1].t;
+      const X = (t) => PADL + ((t - t0) / (t1 - t0 || 1)) * (W - PADL - PADR);
+      // tick spacing follows the selected range (was hardcoded to 4h, which on
+      // a 1y window would draw ~2200 gridlines)
+      const R = RANGES[range] || RANGES["7d"];
+      const stepX = R.xstep;
+      const intraday = R.hours <= 48;
+      for (let t = Math.ceil(t0 / stepX) * stepX; t <= t1; t += stepX) {
+        const x = X(t);
+        ctx.strokeStyle = "rgba(255,255,255,0.045)";
+        ctx.beginPath(); ctx.moveTo(x, PADT); ctx.lineTo(x, H - PADB); ctx.stroke();
+        ctx.fillStyle = "rgba(255,255,255,0.38)"; ctx.textAlign = "center";
+        const d = new Date(t * 1000);
+        ctx.fillText(
+          intraday ? d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+                   : d.toLocaleDateString([], { month: "short", day: "numeric" }),
+          x, H - PADB + 16);
+      }
+      const cw = Math.max(2, (W - PADL - PADR) / candles.length - 2);
+      ctx.lineWidth = 1.4;
+      for (const k of candles) {
+        const up = k.c >= k.o; ctx.strokeStyle = ctx.fillStyle = up ? "#26d07c" : "#ef4444";
+        const x = X(k.t) + cw / 2;
+        ctx.beginPath(); ctx.moveTo(x, Y(k.h)); ctx.lineTo(x, Y(k.l)); ctx.stroke();
+        ctx.fillRect(X(k.t), Y(Math.max(k.o, k.c)), cw, Math.max(2, Math.abs(Y(k.o) - Y(k.c))));
+      }
+      ctx.lineWidth = 1;
+    }
+
+    // levels + current price: dashed lines at true y, axis PILLS collision-
+    // resolved down the right gutter (TradingView-style)
+    ctx.font = "11px 'Space Mono', monospace";
+    // A level's timeframe is drawn, not just carried: higher-timeframe levels
+    // get a heavier, longer-dashed line and their tf on the stat line, because
+    // "1.0157 (15m, 4 tests)" and "1.12 (1d, 40 tests)" are not the same claim
+    // and must not look alike.
+    const TF_STYLE = {
+      "1d":  { dash: [10, 4], width: 2,   alpha: 0.85 },
+      "4h":  { dash: [7, 4],  width: 1.6, alpha: 0.7 },
+      "15m": { dash: [4, 4],  width: 1,   alpha: 0.45 },
+    };
+    const styleFor = (l) => TF_STYLE[l && l.timeframe] || TF_STYLE["15m"];
+    const tfTag = (l) => {
+      const parts = [];
+      if (l && l.timeframe) parts.push(l.timeframe);
+      const s = statTag(l);
+      if (s) parts.push(s);
+      return parts.join(" · ");
+    };
+    const items = [
+      ...res.map((l) => ({ p: l.price, color: "#ef4444", stat: tfTag(l), st: styleFor(l) })),
+      ...sup.map((l) => ({ p: l.price, color: "#00ff41", stat: tfTag(l), st: styleFor(l) })),
+      { p: price, color: "#efefef", isPrice: true },
+    ].filter((it) => it.p > lo && it.p < hi).sort((a, b) => Y(a.p) - Y(b.p));
+    // Pills are pushed apart so they never overlap; the stat line sits ABOVE
+    // its pill, so it only gets drawn when the gap to the pill above actually
+    // leaves room for it. With one timeframe the levels were far enough apart
+    // that this never mattered; with three they cluster near spot and the
+    // stats printed on top of each other into an unreadable smear.
+    let lastY = -99;
+    for (const it of items) {
+      it.y = Math.max(Y(it.p), lastY + 16);
+      it.showStat = (it.y - lastY) >= 26;
+      lastY = it.y;
+    }
+    for (const it of items) {
+      const y = Y(it.p);
+      ctx.strokeStyle = it.color;
+      ctx.globalAlpha = it.isPrice ? 0.9 : (it.st ? it.st.alpha : 0.5);
+      ctx.setLineDash(it.isPrice ? [2, 3] : (it.st ? it.st.dash : [5, 4]));
+      ctx.lineWidth = it.isPrice ? 1 : (it.st ? it.st.width : 1);
+      ctx.beginPath(); ctx.moveTo(PADL, y); ctx.lineTo(W - PADR, y); ctx.stroke();
+      ctx.setLineDash([]); ctx.globalAlpha = 1; ctx.lineWidth = 1;
+      if (it.stat && it.showStat) {
+        ctx.fillStyle = "rgba(255,255,255,0.5)";
+        ctx.font = "9.5px 'Space Mono', monospace"; ctx.textAlign = "right";
+        // anchor to the RESOLVED pill position, not the true y — otherwise the
+        // stat drifts away from the pill it describes as pills get pushed down
+        ctx.fillText(it.stat, W - PADR - 8, it.y - 5);
+        ctx.font = "11px 'Space Mono', monospace";
+      }
+      const label = fmtPx(it.p), tw = ctx.measureText(label).width;
+      ctx.fillStyle = it.color;
+      ctx.beginPath();
+      ctx.roundRect(W - PADR + 2, it.y - 9, tw + 12, 17, 3);
+      ctx.fill();
+      ctx.fillStyle = "#000"; ctx.textAlign = "left";
+      ctx.fillText(label, W - PADR + 8, it.y + 4);
+    }
+
+    const tfs = (data.timeframes || []).join(" · ");
+    $("lv-legend").innerHTML =
+      `<span class="lg"><span class="lg-line" style="background:#00ff41"></span>support</span>` +
+      `<span class="lg"><span class="lg-line" style="background:#ef4444"></span>resistance</span>` +
+      `<span class="lg"><span class="lg-line" style="background:#efefef"></span>price</span>` +
+      `<span class="lg muted">${(RANGES[range] || RANGES["7d"]).label}</span>` +
+      (tfs ? `<span class="lg muted">levels from ${tfs} — thicker line = higher timeframe</span>` : "") +
+      (proVerified ? `<span class="lg pro-on">PRO ✓ all coins</span>` : `<span class="lg muted">BTC/ETH free · <a href="/pricing">Pro for all coins</a></span>`);
+    if (data.disclaimer) $("lv-meta").textContent = data.disclaimer;
+  }
+
+  function drawLocked(ctx, W, H) {
+    ctx.fillStyle = "#0a0a0a"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#707070"; ctx.font = "48px 'Space Mono', monospace"; ctx.textAlign = "center";
+    ctx.fillText("🔒", W / 2, H / 2 - 10);
+    ctx.font = "14px 'Space Mono', monospace";
+    ctx.fillText(coin + " levels are a Pro feature", W / 2, H / 2 + 28);
+  }
+
+  async function load() {
+    const my = ++reqId;
+    banner("status-loading", "loading " + coin + " levels…");
+    const isMajor = coin === "BTC" || coin === "ETH";
+    // Fetch levels FIRST (this also resolves proVerified), then decide candles.
+    let data;
+    try { data = await fetchLevels(coin); }
+    catch (e) { if (my === reqId) render({ error: String(e) }); return; }
+    if (my !== reqId) return;
+    candles = (isMajor || proVerified) && !data.pro_only ? await fetchCandles(coin) : [];
+    if (my !== reqId) return;
+    render(data);
+  }
+
+  document.getElementById("coin-tabs").addEventListener("click", (e) => {
+    const b = e.target.closest(".coin-tab"); if (!b) return;
+    document.querySelectorAll(".coin-tab").forEach((t) => t.classList.remove("active"));
+    b.classList.add("active"); coin = b.dataset.coin; load();
+  });
+  document.getElementById("range-tabs").addEventListener("click", (e) => {
+    const b = e.target.closest(".range-tab"); if (!b) return;
+    document.querySelectorAll(".range-tab").forEach((t) => t.classList.remove("active"));
+    b.classList.add("active"); range = b.dataset.range; load();
+  });
+  addEventListener("resize", () => { clearTimeout(window._lvrz); window._lvrz = setTimeout(load, 200); });
+  buildCoinTabs().then(load); setInterval(load, 60000);
+})();
+</script>

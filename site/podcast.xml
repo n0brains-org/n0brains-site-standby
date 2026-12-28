@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/"
+     xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>n0brains</title>
+    <link>https://n0brains.com</link>
+    <atom:link href="https://n0brains.com/podcast.xml" rel="self" type="application/rss+xml"/>
+    <language>en-us</language>
+    <description>Think Less, Ship More. Two hosts break down what's actually happening in agentic AI — every few days.</description>
+    <itunes:summary>Think Less, Ship More. Two hosts break down what's actually happening in agentic AI — every few days.</itunes:summary>
+    <itunes:author>n0brains</itunes:author>
+    <itunes:owner>
+      <itunes:name>n0brains</itunes:name>
+      <itunes:email>sby.node@gmail.com</itunes:email>
+    </itunes:owner>
+    <itunes:image href="https://n0brains.com/podcast-cover-v2.jpg"/>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:category text="Technology"/>
+    <itunes:type>episodic</itunes:type>
+                                    <item>
+      <title>Ep 11: Sovereignty, Liquidity, and the Economics of Risk</title>
+      <description>This episode analyzes sovereign Bitcoin holdings, structural Ethereum validator risks, and the upcoming FOMC minutes through the lens of strict market liquidity. We examine how professional positioning and data telemetry replace raw sentiment in navigating complex macroeconomic events.</description>
+      <itunes:summary>This episode analyzes sovereign Bitcoin holdings, structural Ethereum validator risks, and the upcoming FOMC minutes through the lens of strict market liquidity. We examine how professional positioning and data telemetry replace raw sentiment in navigating complex macroeconomic events.</itunes:summary>
+      <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
+      <guid isPermaLink="false">n0brains-ep-11</guid>
+      <enclosure url="https://n0brains.com/podcast/ep-11-sovereignty-liquidity-and-the-economics-of-risk.mp3" length="7432749" type="audio/mpeg"/>
+      <itunes:duration>7:44</itunes:duration>
+      <itunes:episode>11</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:author>n0brains</itunes:author>
+    </item>
+
+    <item>
+      <title>Ep 10: Quantum Shifts, Macro Squeezes, and Autonomous Agents</title>
+      <description>We break down the sudden industry-wide race toward post-quantum security infrastructure and how to position around high-impact USD economic data. Markets do not care about vibes, which is why disciplined traders rely on verifiable data rather than short-term price guesses.</description>
+      <itunes:summary>We break down the sudden industry-wide race toward post-quantum security infrastructure and how to position around high-impact USD economic data. Markets do not care about vibes, which is why disciplined traders rely on verifiable data rather than short-term price guesses.</itunes:summary>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+      <guid isPermaLink="false">n0brains-ep-10</guid>
+      <enclosure url="https://n0brains.com/podcast/ep-10-quantum-shifts-macro-squeezes-and-autonomous-agents.mp3" length="7072173" type="audio/mpeg"/>
+      <itunes:duration>7:21</itunes:duration>
+      <itunes:episode>10</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:author>n0brains</itunes:author>
+    </item>
+
+    <item>
+      <title>Ep 9: Market Forces &amp; Agentic AI: The Week Ahead</title>
+      <description>This episode navigates significant crypto market movements, from exchange collapses to institutional ETF inflows, and highlights the critical economic calendar events—specifically inflation data—that will shape the trading week. We discuss how these diverse forces, alongside AI advancements, are influencing the evolving landscape for traders.</description>
+      <itunes:summary>This episode navigates significant crypto market movements, from exchange collapses to institutional ETF inflows, and highlights the critical economic calendar events—specifically inflation data—that will shape the trading week. We discuss how these diverse forces, alongside AI advancements, are influencing the evolving landscape for traders.</itunes:summary>
+      <pubDate>Sun, 06 Sep 2026 12:00:00 GMT</pubDate>
+      <guid isPermaLink="false">n0brains-ep-09</guid>
+      <enclosure url="https://n0brains.com/podcast/ep-09-market-forces-agentic-ai-the-week-ahead.mp3" length="8577453" type="audio/mpeg"/>
+      <itunes:duration>8:56</itunes:duration>
+      <itunes:episode>9</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:author>n0brains</itunes:author>
+    </item>
+
+    <item>
+      <title>Ep 8: Market Moves &amp; AI: The New Trading Frontier</title>
+      <description>This episode unpacks recent crypto market shifts, key economic calendar events, and the growing impact of agentic AI on trading strategies. We discuss how n0brains helps you navigate these complex interconnections by grading the calls we make and the trades you make.</description>
+      <itunes:summary>This episode unpacks recent crypto market shifts, key economic calendar events, and the growing impact of agentic AI on trading strategies. We discuss how n0brains helps you navigate these complex interconnections by grading the calls we make and the trades you make.</itunes:summary>
+      <pubDate>Sun, 16 Aug 2026 12:00:00 GMT</pubDate>
+      <guid isPermaLink="false">n0brains-ep-08</guid>
+      <enclosure url="https://n0brains.com/podcast/ep-08-market-moves-ai-the-new-trading-frontier.mp3" length="8568237" type="audio/mpeg"/>
+      <itunes:duration>8:55</itunes:duration>
+      <itunes:episode>8</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:author>n0brains</itunes:author>
+    </item>
+
+    <item>
+      <title>Ep 7: Market Shifts, Macro Signals, and Agentic AI Trading Evolution</title>
+      <description>This episode navigates significant market movements, crucial economic calendar events impacting crypto, and the latest in AI advancements shaping agentic AI trading. We discuss institutional blockchain adoption, regulatory shifts, exchange consolidation, and high-impact USD economic announcements that directly influence risk assets.</description>
+      <itunes:summary>This episode navigates significant market movements, crucial economic calendar events impacting crypto, and the latest in AI advancements shaping agentic AI trading. We discuss institutional blockchain adoption, regulatory shifts, exchange consolidation, and high-impact USD economic announcements that directly influence risk assets.</itunes:summary>
+      <pubDate>Sun, 26 Jul 2026 12:00:00 GMT</pubDate>
+      <guid isPermaLink="false">n0brains-ep-07</guid>
+      <enclosure url="https://n0brains.com/podcast/ep-07-market-shifts-macro-signals-and-agentic-ai-trading-evolution.mp3" length="8082477" type="audio/mpeg"/>
+      <itunes:duration>8:25</itunes:duration>
+      <itunes:episode>7</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:author>n0brains</itunes:author>
+    </item>
+
+    <item>
+      <title>Ep 6: Structure Over Headlines: Quantum Bitcoin, the Fed, and Reasoning Agents</title>
+      <description>This week: the Bitcoin quantum-resistance debate and Hyperliquid challenging Wall Street, how ISM Services and the FOMC minutes set the risk backdrop, and a wave of AI research on autonomous agents that reason under uncertainty — the same discipline that separates a sharp trader from the noise.</description>
+      <itunes:summary>This week: the Bitcoin quantum-resistance debate and Hyperliquid challenging Wall Street, how ISM Services and the FOMC minutes set the risk backdrop, and a wave of AI research on autonomous agents that reason under uncertainty — the same discipline that separates a sharp trader from the noise.</itunes:summary>
+      <pubDate>Thu, 09 Jul 2026 12:00:00 GMT</pubDate>
+      <guid isPermaLink="false">n0brains-ep-06</guid>
+      <enclosure url="https://n0brains.com/podcast/ep-06-structure-over-headlines-quantum-bitcoin-the-fed-and-reasoni.mp3" length="8597805" type="audio/mpeg"/>
+      <itunes:duration>8:57</itunes:duration>
+      <itunes:episode>6</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:author>n0brains</itunes:author>
+    </item>
+
+    <item>
+      <title>Ep 5: Fused Signals Are The New Trading Moat</title>
+      <description>Three signals on the shift from narratives to structure: LLM-driven strategy mutation (MadEvolve) where fused signals — not the algo — are the moat; Bitcoin miners rerating from commodity plays to AI infrastructure landlords; and $REPPO proving AI tokens can carry measurable on-chain value, not just hype.</description>
+      <itunes:summary>Three signals on the shift from narratives to structure: LLM-driven strategy mutation (MadEvolve) where fused signals — not the algo — are the moat; Bitcoin miners rerating from commodity plays to AI infrastructure landlords; and $REPPO proving AI tokens can carry measurable on-chain value, not just hype.</itunes:summary>
+      <pubDate>Mon, 08 Jun 2026 12:00:00 GMT</pubDate>
+      <guid isPermaLink="false">n0brains-ep-05</guid>
+      <enclosure url="https://n0brains.com/podcast/ep-05-fused-signals-are-the-new-trading-moat.mp3" length="33391523" type="audio/mpeg"/>
+      <itunes:duration>23:11</itunes:duration>
+      <itunes:episode>5</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:author>n0brains</itunes:author>
+    </item>
+
+    <item>
+      <title>Ep 4: Ai Swarms And Institutional Crypto Rotations</title>
+      <description></description>
+      <itunes:summary></itunes:summary>
+      <pubDate>Fri, 15 May 2026 12:00:00 GMT</pubDate>
+      <guid isPermaLink="false">n0brains-ep-04</guid>
+      <enclosure url="https://n0brains.com/podcast/ep-04-ai-swarms-and-institutional-crypto-rotations.mp3" length="24256398" type="audio/mpeg"/>
+      <itunes:duration>16:50</itunes:duration>
+      <itunes:episode>4</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:author>n0brains</itunes:author>
+    </item>
+
+    <item>
+      <title>Ep 3: Software Development in a Per-Token Economy</title>
+      <description>When every LLM call costs money, software development changes. We break down what per-token economics means for builders, traders, and the agents that run on this stuff.</description>
+      <itunes:summary>When every LLM call costs money, software development changes. We break down what per-token economics means for builders, traders, and the agents that run on this stuff.</itunes:summary>
+      <pubDate>Tue, 12 May 2026 12:00:00 GMT</pubDate>
+      <guid isPermaLink="false">n0brains-ep-003</guid>
+      <enclosure url="https://n0brains.com/podcast/ep-003-software-development-in-a-per-token-economy.mp3" length="17289854" type="audio/mpeg"/>
+      <itunes:duration>12:00</itunes:duration>
+      <itunes:episode>3</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:author>n0brains</itunes:author>
+    </item>
+    <item>
+      <title>Ep 2: From AI Demos to Hardened Systems</title>
+      <description>Demos are dead, prompt engineering is dead, governance is the new moat. Three signals on what real production AI looks like in 2026.</description>
+      <itunes:summary>Demos are dead, prompt engineering is dead, governance is the new moat. Three signals on what real production AI looks like in 2026.</itunes:summary>
+      <pubDate>Fri, 08 May 2026 15:00:00 GMT</pubDate>
+      <guid isPermaLink="false">n0brains-ep-002</guid>
+      <enclosure url="https://n0brains.com/podcast/ep-002-from-ai-demos-to-hardened-systems.mp3" length="20537815" type="audio/mpeg"/>
+      <itunes:duration>21:23</itunes:duration>
+      <itunes:episode>2</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:author>n0brains</itunes:author>
+    </item>
+    <item>
+      <title>Ep 1: How AI swarms broke the coding bottleneck</title>
+      <description>Three stories on agentic coding: Blitzy's 10,000 parallel agents, why coding agents waste 81% of their time searching files, and OpenAI's Symphony for autonomous dispatch.</description>
+      <itunes:summary>Three stories on agentic coding: Blitzy's 10,000 parallel agents, why coding agents waste 81% of their time searching files, and OpenAI's Symphony for autonomous dispatch.</itunes:summary>
+      <pubDate>Fri, 08 May 2026 14:00:00 GMT</pubDate>
+      <guid isPermaLink="false">n0brains-ep-001</guid>
+      <enclosure url="https://n0brains.com/podcast/ep-001-how-ai-swarms-broke-the-coding-bottleneck.mp3" length="41765126" type="audio/mpeg"/>
+      <itunes:duration>43:30</itunes:duration>
+      <itunes:episode>1</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:author>n0brains</itunes:author>
+    </item>
+  </channel>
+</rss>

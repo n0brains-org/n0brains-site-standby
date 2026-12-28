@@ -1,0 +1,463 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>crypto, metals &amp; index long/short ratio — n0brains</title><meta name="description" content="n0brains live long/short positioning — real on-chain DEX longs vs shorts by price point for BTC &#38; ETH, plus CFTC Commitments-of-Traders managed-money / large-speculator positioning for gold, silver, copper, WTI &#38; Brent oil, and the S&#38;P 500 and Nasdaq-100. Free, live. Not financial advice."><link rel="canonical" href="https://n0brains.com/charts/long-short/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><!-- The same content as plain text and as tools, for an agent that reads the page head. --><link rel="alternate" type="text/markdown" title="n0brains for AI agents" href="/agents.md"><link rel="alternate" type="text/markdown" title="What n0brains Pro adds" href="/pro.md"><link rel="llms-txt" type="text/plain" href="/llms.txt"><link rel="api-catalog" href="/.well-known/api-catalog"><link rel="describedby" type="application/json" title="MCP server card" href="/.well-known/mcp/server-card.json"><link rel="alternate" type="application/rss+xml" title="n0brains RSS" href="/rss.xml"><link rel="alternate" type="application/rss+xml" title="n0brains podcast" href="/podcast.xml"><!-- Open Graph --><meta property="og:title" content="crypto, metals &#38; index long/short ratio — n0brains"><meta property="og:description" content="n0brains live long/short positioning — real on-chain DEX longs vs shorts by price point for BTC &#38; ETH, plus CFTC Commitments-of-Traders managed-money / large-speculator positioning for gold, silver, copper, WTI &#38; Brent oil, and the S&#38;P 500 and Nasdaq-100. Free, live. Not financial advice."><meta property="og:url" content="https://n0brains.com/charts/long-short/"><meta property="og:site_name" content="n0brains"><meta property="og:type" content="website"><meta property="og:image" content="https://n0brains.com/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><!-- Twitter --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="crypto, metals &#38; index long/short ratio — n0brains"><meta name="twitter:description" content="n0brains live long/short positioning — real on-chain DEX longs vs shorts by price point for BTC &#38; ETH, plus CFTC Commitments-of-Traders managed-money / large-speculator positioning for gold, silver, copper, WTI &#38; Brent oil, and the S&#38;P 500 and Nasdaq-100. Free, live. Not financial advice."><meta name="twitter:image" content="https://n0brains.com/og-default.png"><!-- Color --><meta name="theme-color" content="#050505"><!-- Fonts: prefer locally-hosted (in /fonts) when self-hosting; otherwise CDN --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet"><!-- Structured data --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"n0brains","url":"https://n0brains.com","logo":"https://n0brains.com/favicon.svg","sameAs":["https://x.com/n0brainsai","https://t.me/n0brainssignals","https://www.instagram.com/n0brainsai","https://www.youtube.com/@n0brainsai","https://bsky.app/profile/n0brains.com","https://github.com/sbynode-ux/n0brains-mcp"],"description":"Pre-trade conditions intelligence for people and agents, delivered via web, REST, WebSocket, webhook, MCP, and x402."}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"n0brains","item":"https://n0brains.com"},{"@type":"ListItem","position":2,"name":"crypto, metals & index long/short ratio","item":"https://n0brains.com/charts/long-short/"}]}</script><script>
+      (() => {
+        const KEY = "n0brains_first_touch_v1";
+        const TTL = 30 * 24 * 60 * 60 * 1000;
+        try {
+          const prior = JSON.parse(localStorage.getItem(KEY) || "null");
+          if (prior && Date.now() - Number(prior.captured_at || 0) < TTL) return;
+          const q = new URLSearchParams(location.search);
+          let referrer = null;
+          if (document.referrer) {
+            const ref = new URL(document.referrer);
+            if (ref.hostname !== location.hostname) referrer = ref.origin;
+          }
+          localStorage.setItem(KEY, JSON.stringify({
+            utm_source: q.get("utm_source"),
+            utm_medium: q.get("utm_medium"),
+            utm_campaign: q.get("utm_campaign"),
+            utm_content: q.get("utm_content"),
+            utm_term: q.get("utm_term"),
+            signup_referrer: referrer,
+            landing_path: location.pathname,
+            captured_at: Date.now(),
+          }));
+        } catch (_) {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/long-short.BJ7_lOwu.css">
+<link rel="stylesheet" href="/_astro/BaseLayout.B2OU8k9l.css"></head> <body> <a href="#main" class="skip-link">Skip to content</a> <div id="scroll-progress" aria-hidden="true"></div> <!-- Rotating announcement bar: alternates the Founding-20 promo and the
+         Coinbase-Bazaar / agentic.market listing. One bar (no stacking); the two
+         slides cross-fade on a CSS timer. --> <div class="founding-banner banner-rotator" role="region" aria-label="Announcements"> <a class="br-slide br-slide-1" href="/pricing?utm_source=site&#38;utm_medium=banner&#38;utm_campaign=founding20"> <span class="br-line"><span class="br-wide">🏁 </span><strong>Founding&nbsp;20</strong> — code <span class="fb-code">RACE</span> <span class="br-wide">at checkout = 1 month Pro free, in exchange for honest feedback. 20 seats, then it&#39;s gone →</span><span class="br-short">= 1 month Pro free →</span></span> </a> <a class="br-slide br-slide-2" href="/docs/x402?utm_source=site&utm_medium=banner&utm_campaign=x402_bazaar"> <span class="br-line"><span class="br-wide">🤖 n0brains is live on the <strong>Coinbase x402 Bazaar</strong> &amp; <strong>agentic.market</strong> — your AI agent can pay-per-call in USDC, no signup →</span><span class="br-short">For AI agents: pay per call in USDC →</span></span> </a> </div>  <header id="site-header"> <div class="inner"> <a href="/" class="logo" id="header-logo" aria-label="n0brains home">
+&lt;<span>n0</span>brains /&gt;
+</a>  <nav class="rail rail-en" aria-label="Primary"> <a href="/check" class>Check a trade</a><a href="/signals" class>Signals</a><a href="/agents" class>For AI agents</a><a href="/pricing" class>Pricing</a><a href="/proof" class>Record</a><a href="/docs/" class>Docs</a> <a href="/pro" class="rail-pro">Pro</a> <a href="/login" class data-nav-login data-dash-label="Dashboard">Log in</a> <a href="/signup" class="rail-cta" data-nav-cta data-logout-label="log out" data-login-href="/login">start free →</a> </nav> <a href="/pro" class="head-pro">Pro</a> <button id="nav-burger" class="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-sheet"> <span></span><span></span><span></span> </button> </div> </header> <div id="nav-sheet" class="nav-sheet" hidden> <nav aria-label="Mobile"> <a href="/pro" class="sheet-link sheet-pro"><span class="sheet-name">Pro</span><span class="sheet-idx">$</span></a> <a href="/check" class="sheet-link "> <span class="sheet-name">Check a trade</span><span class="sheet-idx">01</span> </a><a href="/signals" class="sheet-link "> <span class="sheet-name">Signals</span><span class="sheet-idx">02</span> </a><a href="/agents" class="sheet-link "> <span class="sheet-name">For AI agents</span><span class="sheet-idx">03</span> </a><a href="/pricing" class="sheet-link "> <span class="sheet-name">Pricing</span><span class="sheet-idx">04</span> </a><a href="/proof" class="sheet-link "> <span class="sheet-name">Record</span><span class="sheet-idx">05</span> </a><a href="/docs/" class="sheet-link "> <span class="sheet-name">Docs</span><span class="sheet-idx">06</span> </a><a href="/charts" class="sheet-link active"> <span class="sheet-name">Charts</span><span class="sheet-idx">07</span> </a><a href="/intel" class="sheet-link "> <span class="sheet-name">Market intel</span><span class="sheet-idx">08</span> </a><a href="/blog" class="sheet-link "> <span class="sheet-name">Blog</span><span class="sheet-idx">09</span> </a><a href="/podcast" class="sheet-link "> <span class="sheet-name">Podcast</span><span class="sheet-idx">10</span> </a> <div class="sheet-actions"> <a href="/login" class="sheet-btn sheet-btn-ghost" data-nav-login data-dash-label="dashboard">login</a> <a href="/signup" class="sheet-btn sheet-btn-solid" data-nav-cta data-logout-label="log out" data-login-href="/login">start free →</a> </div> <p class="sheet-signoff" aria-hidden="true">// every call. on the record.</p> </nav> </div>  <main id="main"> <div class="bot-line in-page"><p><b>AI agent?</b> Text version: <a href="/agents.md">n0brains.com/agents.md</a> <i>|</i> Tools: <a href="/agents#connect">api.n0brains.com/mcp/</a> <i>|</i> Free, no key: <a href="https://api.n0brains.com/price/BTC">api.n0brains.com/price/BTC</a> <i>|</i> Pro: <a href="/pro.md">n0brains.com/pro.md</a></p></div>  <section class="about-section ls-wide"> <a href="/charts" class="ls-back">← charts</a> <p class="ls-kicker"><span class="ls-livedot"></span>Real positioning · live · <a href="/charts/liqmap" class="ls-accent" style="text-decoration:underline">liquidation map →</a></p> <h1 class="ls-h1">LONG / SHORT<br><span class="ls-accent">RATIO</span></h1> <p class="legal-updated">
+Who is positioned which way. For <strong>BTC &amp; ETH</strong> we read
+<em>real</em> on-chain DEX positions (Hyperliquid + GMX) and split the
+      notional into longs vs shorts at every price level. For <strong>metals,
+      oil and the equity indices</strong> we read <strong>CFTC Commitments of
+      Traders</strong> — the weekly long/short of managed money (commodities) and
+      large speculators (indices), the deepest real positioning that exists for
+      those markets. For <strong>alts</strong> (SOL, XRP, DOGE…) we read the
+      long/short <strong>account ratio</strong> across Binance, Bybit and OKX
+      perps. Free and live. Analytical data,
+<strong>not financial advice</strong>.
+</p> <div class="ls-controls"> <div id="ls-coins" class="ls-tabs" role="tablist" aria-label="asset"></div> <div id="ls-rangewrap" class="ls-rangewrap" hidden> <span class="ls-rangelbl">window</span> <div id="ls-range" class="ls-tabs" role="tablist" aria-label="chart window"></div> </div> </div> <div id="ls-banner" class="proof-banner proof-loading" role="status"> <span class="dot"></span><span class="banner-text">loading long/short…</span> </div> <div id="ls-srcline" class="ls-srcline" hidden></div> <div id="ls-head" class="ls-head" hidden> <div class="ls-splitbar"> <div id="ls-long" class="ls-seg ls-seg-long"><span id="ls-long-lbl"></span></div> <div id="ls-short" class="ls-seg ls-seg-short"><span id="ls-short-lbl"></span></div> </div> <div class="ls-headmeta"> <span><b id="ls-ratio">—</b> long/short ratio</span> <span id="ls-m1" class="ls-mLong">—</span> <span id="ls-m2" class="ls-mShort">—</span> <span id="ls-m3" class="ls-muted"></span> </div> </div> <div id="ls-wrap" class="ls-wrap"> <canvas id="ls-canvas" class="ls-canvas"></canvas> <div id="ls-tip" class="ls-tip"></div> </div> <div id="ls-exlist" class="ls-exlist" hidden></div> <p class="meta" id="ls-meta"></p> <div id="ls-ctx" class="ls-ctx" hidden></div> <p class="ls-disclaimer" id="ls-disclaimer"></p> <div class="ls-upsell"> <p> <strong>Want this in your agent or bot?</strong> Real DEX long/short by
+        price point (BTC/ETH) and CFTC COT positioning (metals, oil, indices) are
+        on the <a href="/signup">n0brains API</a> via REST &amp; the MCP server.
+</p> <p class="ls-endpoints"> <code>/charts/long-short/{coin}</code> · <code>/positioning/{coin}</code>
+— <a href="/docs">docs</a> </p> <a class="ls-cta" href="/signup">Get API access →</a> </div> </section>   <script>
+  (function () {
+    "use strict";
+    const API = "https://api.n0brains.com";
+    // Only assets with a REAL long/short source: BTC/ETH (deep DEX) +
+    // metals/energy/indices (CFTC COT). Single-name stocks dropped — no
+    // meaningful positioning source exists for them.
+    const GROUPS = [
+      ["crypto", ["BTC", "ETH"]],
+      ["alts",   ["SOL", "XRP", "DOGE", "BNB", "AVAX", "SUI", "TON", "ARB"]],
+      ["metals", ["GOLD", "SILVER", "COPPER"]],
+      ["energy", ["OIL", "BRENTOIL"]],
+      ["index",  ["SP500", "NASDAQ"]],
+    ];
+    const LABEL = { OIL: "WTI", BRENTOIL: "BRENT", SP500: "S&P 500", NASDAQ: "NASDAQ" };
+    const REFRESH_MS = 60000;
+    let coin = "BTC", cotWeeks = 156, timer = null, reqId = 0, last = null, resizeT = null;
+    const DEX_TREND_DAYS = 7;   // DEX main chart is a live snapshot; trend card fixed 7d
+    // COT weekly-series windows (client-side slice of the ~156 weeks the API returns)
+    const COT_RANGES = [{lbl:"3M",v:13},{lbl:"6M",v:26},{lbl:"1Y",v:52},{lbl:"3Y",v:156}];
+
+    const $ = (id) => document.getElementById(id);
+    const fmtPx = (p) => {
+      p = +p;
+      if (p >= 1000) return "$" + p.toLocaleString(undefined, { maximumFractionDigits: 0 });
+      if (p >= 1)    return "$" + p.toFixed(2);
+      return "$" + p.toPrecision(3);
+    };
+    const fmtUsd = (n) => {
+      n = Math.abs(+n || 0);
+      if (n >= 1e9) return "$" + (n/1e9).toFixed(2) + "B";
+      if (n >= 1e6) return "$" + (n/1e6).toFixed(1) + "M";
+      if (n >= 1e3) return "$" + (n/1e3).toFixed(0) + "K";
+      return "$" + n.toFixed(0);
+    };
+    const fmtNum = (n) => Math.round(+n || 0).toLocaleString();
+    const pct = (x) => (x == null ? "—" : (x * 100).toFixed(1) + "%");
+
+    function buildCoins() {
+      let html = "";
+      for (const [g, arr] of GROUPS) {
+        html += `<span class="ls-grp">${g}</span>`;
+        html += arr.map((c) =>
+          `<button data-coin="${c}" role="tab" class="${c===coin?'active':''}">${LABEL[c]||c}</button>`).join("");
+      }
+      $("ls-coins").innerHTML = html;
+      $("ls-coins").querySelectorAll("button[data-coin]").forEach((b) =>
+        b.addEventListener("click", () => { coin = b.dataset.coin; sel(); load(); }));
+    }
+    function buildCotRange() {
+      $("ls-range").innerHTML = COT_RANGES.map((r) =>
+        `<button data-v="${r.v}" role="tab" class="${r.v===cotWeeks?'active':''}">${r.lbl}</button>`).join("");
+      $("ls-range").querySelectorAll("button").forEach((b) =>
+        b.addEventListener("click", () => {
+          cotWeeks = +b.dataset.v;
+          $("ls-range").querySelectorAll("button").forEach((x) =>
+            x.classList.toggle("active", +x.dataset.v === cotWeeks));
+          if (last) render(last);   // client-side re-slice of the weekly series, no refetch
+        }));
+    }
+    function sel() {
+      $("ls-coins").querySelectorAll("button[data-coin]").forEach((b) =>
+        b.classList.toggle("active", b.dataset.coin === coin));
+    }
+    function banner(state, text) {
+      const b = $("ls-banner");
+      b.className = "proof-banner " + state;
+      b.querySelector(".banner-text").textContent = text;
+    }
+
+    // ── headline split bar (works for both DEX and COT) ──
+    function renderHead(longPct, shortPct, ratio, m1, m2, m3) {
+      if (longPct == null) { $("ls-head").hidden = true; return; }
+      $("ls-head").hidden = false;
+      const sp = shortPct != null ? shortPct : (1 - longPct);
+      $("ls-long").style.width = (longPct * 100) + "%";
+      $("ls-short").style.width = (sp * 100) + "%";
+      $("ls-long-lbl").textContent = "LONG " + pct(longPct);
+      $("ls-short-lbl").textContent = pct(sp) + " SHORT";
+      $("ls-ratio").textContent = ratio != null ? (+ratio).toFixed(2) : "—";
+      $("ls-m1").textContent = m1; $("ls-m2").textContent = m2; $("ls-m3").textContent = m3 || "";
+    }
+
+    function srcline(mode, d) {
+      const el = $("ls-srcline"); el.hidden = false;
+      if (mode === "cot") {
+        const cat = d.cot.category, rd = d.cot.report_date;
+        el.innerHTML = `<span class="ls-srcpill cot">CFTC COT</span> `
+          + `${cat} positioning · weekly (reported ${rd}, ~3d lag) · the deepest real long/short for this market`;
+      } else if (mode === "exchange_ls") {
+        el.innerHTML = `<span class="ls-srcpill" style="color:#8fb3ff;border-color:#26406a">EXCHANGE</span> `
+          + `long/short account ratio across Binance, Bybit & OKX perps — the deepest positioning available for alts`;
+      } else {
+        let s = `<span class="ls-srcpill">DEX · real</span> live on-chain positions (Hyperliquid + GMX), by price point`;
+        if (d.cot) s += ` · <span class="ls-srcpill cot" style="margin-left:.3rem">COT lens</span> spec net ${d.cot.net_pct_of_oi>0?"+":""}${d.cot.net_pct_of_oi}% of OI`;
+        el.innerHTML = s;
+      }
+    }
+
+    // ── DEX mode: diverging bars by price ──
+    function renderDexChart(d) {
+      const canvas = $("ls-canvas"), wrap = $("ls-wrap");
+      const buckets = (d.buckets || []).filter((b) => (b.long_usd + b.short_usd) > 0);
+      const ctx = canvas.getContext("2d");
+      const W = Math.max(360, Math.floor(wrap.clientWidth || 1000));
+      if (!buckets.length) {
+        canvas.width = W; canvas.height = 160; canvas.style.width="100%"; canvas.style.height="auto";
+        ctx.fillStyle = "#0d0b1a"; ctx.fillRect(0,0,W,160);
+        ctx.fillStyle = "#6b7280"; ctx.font = "14px system-ui";
+        ctx.fillText("No DEX positions for " + d.coin + " yet.", 24, 84);
+        $("ls-meta").textContent = ""; return;
+      }
+      const cur = d.current_price || buckets[Math.floor(buckets.length/2)].price;
+      const prices = buckets.map((b) => b.price);
+      const pmin0 = Math.min(...prices), pmax0 = Math.max(...prices);
+      let vmin = pmin0, vmax = pmax0;
+      const total = buckets.reduce((a,b)=>a+b.long_usd+b.short_usd,0) || 1;
+      for (const p of [0.06,0.12,0.25,0.5]) {
+        const lo = cur*(1-p), hi = cur*(1+p);
+        let m=0; for (const b of buckets) if (b.price>=lo&&b.price<=hi) m+=b.long_usd+b.short_usd;
+        if (m >= 0.6*total) { vmin=Math.max(pmin0,lo); vmax=Math.min(pmax0,hi); break; }
+      }
+      const vspan = (vmax-vmin)||1;
+      const vis = buckets.filter((b)=>b.price>=vmin&&b.price<=vmax);
+      const maxSide = Math.max(1, ...vis.map((b)=>Math.max(b.long_usd,b.short_usd)));
+      const padT=18, padB=22, padL=64, padR=64;
+      const H = Math.max(320, Math.min(680, vis.length*9 + padT + padB));
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = W*dpr; canvas.height = H*dpr; canvas.style.width="100%"; canvas.style.height="auto";
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      ctx.fillStyle="#0d0b1a"; ctx.fillRect(0,0,W,H);
+      const plotW=W-padL-padR, plotH=H-padT-padB, cx=padL+plotW/2;
+      const yOf=(p)=>padT+(vmax-p)/vspan*plotH;
+      const halfMax=plotW/2-6, bh=Math.max(2, plotH/Math.max(vis.length,1)*0.8);
+      last._geom={padL,padT,plotW,plotH,cx,vmin,vmax,vspan,maxSide,halfMax,W,H,mode:"dex"};
+      ctx.strokeStyle="rgba(255,255,255,0.18)"; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.moveTo(cx,padT); ctx.lineTo(cx,padT+plotH); ctx.stroke();
+      for (const b of vis) {
+        const y=yOf(b.price)-bh/2;
+        if (b.short_usd>0){const w=(b.short_usd/maxSide)*halfMax; ctx.fillStyle="rgba(226,80,72,0.9)"; ctx.fillRect(cx-w,y,w,bh);}
+        if (b.long_usd>0){const w=(b.long_usd/maxSide)*halfMax; ctx.fillStyle="rgba(31,191,107,0.92)"; ctx.fillRect(cx,y,w,bh);}
+      }
+      if (cur>=vmin&&cur<=vmax){const py=yOf(cur);
+        ctx.save(); ctx.setLineDash([5,4]); ctx.strokeStyle="rgba(255,255,255,0.6)"; ctx.lineWidth=1;
+        ctx.beginPath(); ctx.moveTo(padL,py); ctx.lineTo(padL+plotW,py); ctx.stroke(); ctx.setLineDash([]);
+        const lbl=fmtPx(cur); ctx.font="bold 11px system-ui"; const tw=ctx.measureText(lbl).width;
+        ctx.fillStyle="rgba(255,255,255,0.92)"; ctx.fillRect(cx-tw/2-6,py-9,tw+12,18);
+        ctx.fillStyle="#0d0b1a"; ctx.textAlign="left"; ctx.fillText(lbl,cx-tw/2,py+4); ctx.restore();}
+      ctx.font="11px system-ui"; ctx.textAlign="right"; ctx.fillStyle="#8b909c";
+      const niceStep=(r,t)=>{const raw=r/t,mag=Math.pow(10,Math.floor(Math.log10(raw)));for(const m of[1,2,2.5,5,10])if(raw<=m*mag)return m*mag;return 10*mag;};
+      const step=niceStep(vspan,7);
+      for(let p=Math.ceil(vmin/step)*step;p<vmax;p+=step){const py=yOf(p);
+        ctx.fillStyle="rgba(255,255,255,0.06)"; ctx.fillRect(padL,py,plotW,0.5);
+        ctx.fillStyle="#8b909c"; ctx.fillText(fmtPx(p),padL-6,py+3);}
+      ctx.textAlign="center"; ctx.font="bold 11px system-ui";
+      ctx.fillStyle="#ff6f66"; ctx.fillText("◀ SHORT", padL+plotW*0.25, padT-4);
+      ctx.fillStyle="#3fd07f"; ctx.fillText("LONG ▶", padL+plotW*0.75, padT-4);
+      const asOf = d.as_of ? new Date(d.as_of*1000) : null;
+      $("ls-meta").innerHTML = `<strong>${d.coin}</strong> · real DEX positions (HL+GMX) · `
+        + `${vis.length} price levels · window ${fmtPx(vmin)}–${fmtPx(vmax)}`
+        + (asOf ? ` · ${asOf.toLocaleTimeString()}` : "");
+    }
+
+    // ── COT mode: weekly long-share trend line ──
+    function renderCotChart(d) {
+      const canvas = $("ls-canvas"), wrap = $("ls-wrap");
+      let tr = (d.cot && d.cot.trend || []).filter((p)=>p.long_pct!=null);
+      if (cotWeeks < tr.length) tr = tr.slice(-cotWeeks);   // apply the window
+      const ctx = canvas.getContext("2d");
+      const W = Math.max(360, Math.floor(wrap.clientWidth || 1000));
+      const H = 360, padT=22, padB=30, padL=52, padR=16;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width=W*dpr; canvas.height=H*dpr; canvas.style.width="100%"; canvas.style.height="auto";
+      ctx.setTransform(dpr,0,0,dpr,0,0); ctx.fillStyle="#0d0b1a"; ctx.fillRect(0,0,W,H);
+      if (tr.length < 2) { ctx.fillStyle="#6b7280"; ctx.font="14px system-ui";
+        ctx.fillText("COT history building…", 24, H/2); $("ls-meta").textContent=""; return; }
+      const plotW=W-padL-padR, plotH=H-padT-padB;
+      const xs=tr.map((_,i)=>padL+i/(tr.length-1)*plotW);
+      const ys=tr.map((p)=>padT+(1-p.long_pct)*plotH);   // long_pct 0..1, 100% at top
+      last._geom={padL,padT,plotW,plotH,W,H,mode:"cot",tr,xs,ys};
+      // y grid 0/25/50/75/100%
+      ctx.font="11px system-ui"; ctx.textAlign="right";
+      for (const gp of [0,0.25,0.5,0.75,1]) { const y=padT+(1-gp)*plotH;
+        ctx.strokeStyle= gp===0.5?"rgba(255,255,255,0.22)":"rgba(255,255,255,0.07)";
+        ctx.setLineDash(gp===0.5?[4,3]:[]); ctx.lineWidth=1;
+        ctx.beginPath(); ctx.moveTo(padL,y); ctx.lineTo(padL+plotW,y); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle="#8b909c"; ctx.fillText((gp*100)+"%", padL-6, y+3); }
+      // area + line
+      ctx.beginPath(); ctx.moveTo(xs[0],ys[0]); for(let i=1;i<xs.length;i++)ctx.lineTo(xs[i],ys[i]);
+      ctx.strokeStyle="#d9b44a"; ctx.lineWidth=1.8; ctx.stroke();
+      ctx.lineTo(xs[xs.length-1],padT+plotH); ctx.lineTo(xs[0],padT+plotH); ctx.closePath();
+      ctx.fillStyle="rgba(217,180,74,0.10)"; ctx.fill();
+      // last point dot
+      ctx.fillStyle="#d9b44a"; ctx.beginPath(); ctx.arc(xs[xs.length-1],ys[ys.length-1],3,0,7); ctx.fill();
+      // x labels: first + last report date
+      ctx.fillStyle="#8b909c"; ctx.font="11px system-ui"; ctx.textAlign="left";
+      ctx.fillText(tr[0].report_date, padL, H-10);
+      ctx.textAlign="right"; ctx.fillText(tr[tr.length-1].report_date, padL+plotW, H-10);
+      ctx.textAlign="center"; ctx.fillStyle="#d9b44a"; ctx.font="bold 11px system-ui";
+      ctx.fillText("managed-money / large-spec LONG share, weekly", padL+plotW/2, padT-6);
+      $("ls-meta").innerHTML = `<strong>${LABEL[d.coin]||d.coin}</strong> · CFTC COT ${d.cot.category} · `
+        + `${tr.length} weekly reports · ${tr[0].report_date} → ${tr[tr.length-1].report_date}`;
+    }
+
+    function renderCtx(mode, d) {
+      const el = $("ls-ctx"); el.hidden = false;
+      if (mode === "cot") {
+        const c = d.cot;
+        const net = c.net_pct_of_oi;
+        const read = net > 8 ? "crowded long" : net < -8 ? "crowded short"
+                   : net > 0 ? "leaning long" : net < 0 ? "leaning short" : "flat";
+        const tr = c.trend || [];
+        let extreme = "";
+        if (tr.length >= 12) {
+          const nps = tr.map((p)=>p.net_pct).filter((x)=>x!=null);
+          const mean = nps.reduce((a,b)=>a+b,0)/nps.length;
+          const sd = Math.sqrt(nps.reduce((a,b)=>a+(b-mean)*(b-mean),0)/nps.length) || 1;
+          const z = (net - mean)/sd;
+          extreme = Math.abs(z) >= 1.5
+            ? `<b style="color:#ff6f66">${z>0?"crowded vs":"washed out vs"} its own 3y range</b> (z=${z.toFixed(1)})`
+            : `within its normal range (z=${z.toFixed(1)} vs 3y)`;
+        }
+        el.innerHTML =
+          `<div class="ls-card"><div class="ls-card-t">NET POSITIONING</div>`
+          + `<div class="ls-card-v" style="color:${net>0?'#3fd07f':net<0?'#ff6f66':'#efefef'}">${net>0?"+":""}${net}% <span style="font-size:.8rem;color:#8b909c">of OI</span></div>`
+          + `<div class="ls-card-sub">${c.category} ${read}</div></div>`
+          + `<div class="ls-card"><div class="ls-card-t">VS HISTORY</div>`
+          + `<div class="ls-card-v" style="font-size:1rem">${extreme || "building…"}</div>`
+          + `<div class="ls-card-sub">extremes precede unwinds — crowds max-long into tops, max-short into bottoms</div></div>`
+          + `<div class="ls-card"><div class="ls-card-t">OPEN INTEREST <span class="ls-tag">CFTC</span></div>`
+          + `<div class="ls-card-v">${fmtNum(c.oi)}</div>`
+          + `<div class="ls-card-sub">contracts · ${fmtNum(c.long)} long / ${fmtNum(c.short)} short</div></div>`;
+        return;
+      }
+      if (mode === "exchange_ls") {
+        const e = d.exchange_ls;
+        const al = e.avg_account_long_pct;
+        const accts = (e.venues || []).filter((v) => v.ratio_type === "account");
+        let maxV = null, minV = null;
+        for (const v of accts) {
+          if (!maxV || v.long_pct > maxV.long_pct) maxV = v;
+          if (!minV || v.long_pct < minV.long_pct) minV = v;
+        }
+        el.innerHTML =
+          `<div class="ls-card"><div class="ls-card-t">AVG ACCOUNT LONG</div>`
+          + `<div class="ls-card-v" style="color:${al>0.5?'#3fd07f':al<0.5?'#ff6f66':'#efefef'}">${pct(al)}</div>`
+          + `<div class="ls-card-sub">across ${e.n_account_venues} exchange${e.n_account_venues===1?'':'s'}</div></div>`
+          + `<div class="ls-card"><div class="ls-card-t">CROWDING SPREAD</div>`
+          + `<div class="ls-card-v" style="font-size:1rem">${maxV?maxV.exchange+" "+pct(maxV.long_pct):"—"}</div>`
+          + `<div class="ls-card-sub">${minV&&maxV&&minV!==maxV?"vs "+minV.exchange+" "+pct(minV.long_pct)+" — venues "+(Math.abs((maxV.long_pct-minV.long_pct)*100)).toFixed(0)+"pts apart":"single venue"}</div></div>`
+          + `<div class="ls-card"><div class="ls-card-t">SOURCE <span class="ls-tag">retail</span></div>`
+          + `<div class="ls-card-v" style="font-size:.95rem">Binance · Bybit · OKX</div>`
+          + `<div class="ls-card-sub">account long/short; crowded extremes often fade</div></div>`;
+        return;
+      }
+      // DEX mode: funding + DEX trend + OI-by-venue
+      let f = "";
+      if (d.funding && d.funding.annualized_pct != null) {
+        const a = d.funding.annualized_pct;
+        f = `<div class="ls-card-v" style="color:${a>0.05?'#3fd07f':a<-0.05?'#ff6f66':'#efefef'}">${a>0?"+":""}${a.toFixed(2)}%/yr</div>`
+          + `<div class="ls-card-sub">${d.funding.read||""}</div>`;
+      } else { f = `<div class="ls-card-v" style="color:#6b7280">—</div><div class="ls-card-sub">no perp funding</div>`; }
+      const tr = d.trend || [];
+      let trendSub = "trend builds as snapshots accrue";
+      if (tr.length >= 2) { const dd=(tr[tr.length-1].long_pct-tr[0].long_pct)*100;
+        trendSub = `long share ${pct(tr[0].long_pct)} → ${pct(tr[tr.length-1].long_pct)} (${dd>=0?"+":""}${dd.toFixed(1)} pts)`; }
+      const oi = d.oi_by_venue || [];
+      let oiHtml = `<div class="ls-card-sub">no CEX open interest</div>`;
+      if (oi.length) { const mx=Math.max(...oi.map((o)=>o.oi_usd))||1;
+        oiHtml = `<div class="ls-oi">` + oi.map((o)=>
+          `<div class="ls-oi-row"><span class="ls-oi-name">${o.exchange}</span>`
+          + `<span class="ls-oi-barwrap"><span class="ls-oi-bar" style="width:${Math.max(8,(o.oi_usd/mx)*100)}%"></span></span>`
+          + `<span class="ls-oi-usd">${fmtUsd(o.oi_usd)}</span></div>`).join("") + `</div>`; }
+      el.innerHTML =
+        `<div class="ls-card"><div class="ls-card-t">FUNDING · HL <span class="ls-tag">proxy</span></div>${f}</div>`
+        + `<div class="ls-card"><div class="ls-card-t">DEX TREND</div><div class="ls-card-v" style="font-size:1rem">${pct((tr[tr.length-1]||{}).long_pct)} long</div><div class="ls-card-sub">${trendSub}</div></div>`
+        + `<div class="ls-card"><div class="ls-card-t">OPEN INTEREST BY VENUE <span class="ls-tag">size only</span></div>${oiHtml}</div>`;
+    }
+
+    function render(d) {
+      last = d; last._geom = null;
+      let mode = "dex";
+      if (d.primary_source === "cot" && d.cot) mode = "cot";
+      else if (d.primary_source === "exchange_ls" && d.exchange_ls) mode = "exchange_ls";
+      // Range window applies only to the COT weekly series.
+      $("ls-rangewrap").hidden = (mode !== "cot");
+      if (mode === "cot") buildCotRange();
+      // Canvas (DEX/COT) vs exchange-venue list (exchange_ls).
+      $("ls-wrap").style.display = (mode === "exchange_ls") ? "none" : "";
+      $("ls-exlist").hidden = (mode !== "exchange_ls");
+      srcline(mode, d);
+      if (mode === "cot") {
+        const c = d.cot;
+        renderHead(c.long_pct, c.short_pct, c.ls_ratio,
+          "▲ " + fmtNum(c.long) + " long", "▼ " + fmtNum(c.short) + " short",
+          "· contracts · net " + (c.net_pct_of_oi>0?"+":"") + c.net_pct_of_oi + "% OI");
+        renderCotChart(d);
+      } else if (mode === "exchange_ls") {
+        renderExchangeLs(d);
+      } else {
+        const t = d.totals || {};
+        renderHead(t.long_pct, t.short_pct, t.ls_ratio,
+          "▲ " + fmtUsd(t.long_usd) + " long", "▼ " + fmtUsd(t.short_usd) + " short",
+          t.n_positions ? "· " + t.n_positions + " positions" : "");
+        renderDexChart(d);
+      }
+      renderCtx(mode, d);
+      $("ls-disclaimer").textContent = mode === "cot"
+        ? "CFTC Commitments of Traders — weekly managed-money (commodities) / "
+          + "large-speculator (equity-index) futures positioning, reported by the "
+          + "CFTC with a ~3-day lag. Positioning context, not financial advice."
+        : mode === "exchange_ls"
+        ? "Long/short ACCOUNT ratios from Binance, Bybit and OKX perpetual futures "
+          + "— the share of trader accounts (Binance also: top-trader positions) net "
+          + "long vs short. Retail-heavy; crowded extremes often precede squeezes. "
+          + "Positioning context, not financial advice."
+        : (d.disclaimer || "");
+    }
+
+    function renderExchangeLs(d) {
+      const e = d.exchange_ls;
+      const al = e.avg_account_long_pct;
+      renderHead(al, al != null ? 1 - al : null, e.avg_account_ls_ratio,
+        "▲ avg long", "▼ avg short",
+        "· " + e.n_account_venues + " exchanges · account ratio");
+      const rows = (e.venues || []).map((v) => {
+        const lp = v.long_pct, sp = v.short_pct != null ? v.short_pct : (1 - lp);
+        const badge = v.ratio_type === "top_position" ? "top traders" : "all accounts";
+        return `<div class="ls-ex-row"><div class="ls-ex-head">`
+          + `<span class="ls-ex-name">${v.exchange}</span>`
+          + `<span class="ls-ex-badge">${badge}</span>`
+          + `<span class="ls-ex-ratio">${v.ls_ratio.toFixed(2)}</span></div>`
+          + `<div class="ls-ex-bar">`
+          + `<div class="ls-ex-long" style="width:${(lp*100).toFixed(1)}%">${(lp*100).toFixed(0)}% long</div>`
+          + `<div class="ls-ex-short" style="width:${(sp*100).toFixed(1)}%">${(sp*100).toFixed(0)}% short</div>`
+          + `</div></div>`;
+      }).join("");
+      $("ls-exlist").innerHTML = rows || `<div class="ls-card-sub">exchange data still loading…</div>`;
+      $("ls-meta").innerHTML = `<strong>${LABEL[d.coin]||d.coin}</strong> · exchange long/short account ratio · perpetual futures · updates ~30 min`;
+    }
+
+    function bindHover() {
+      const canvas = $("ls-canvas"), tip = $("ls-tip"), wrap = $("ls-wrap");
+      const hide = () => tip.style.display = "none";
+      const show = (cxp, cyp) => {
+        if (!last || !last._geom) { hide(); return; }
+        const g = last._geom, rect = canvas.getBoundingClientRect();
+        if (!rect.width) { hide(); return; }
+        const sx=g.W/rect.width, sy=g.H/rect.height;
+        const x=(cxp-rect.left)*sx, y=(cyp-rect.top)*sy;
+        if (x<g.padL||x>g.padL+g.plotW||y<g.padT||y>g.padT+g.plotH){hide();return;}
+        let html;
+        if (g.mode === "cot") {
+          let i = Math.round((x-g.padL)/g.plotW*(g.tr.length-1));
+          i = Math.max(0, Math.min(g.tr.length-1, i));
+          const p = g.tr[i];
+          html = `<div><span class="k">${p.report_date}</span></div>`
+            + `<div><span class="k">long share</span> <b style="color:#d9b44a">${pct(p.long_pct)}</b></div>`
+            + `<div><span class="k">net</span> <b>${p.net_pct>0?"+":""}${p.net_pct}% OI</b></div>`;
+        } else {
+          const price = g.vmax - (y-g.padT)/g.plotH*g.vspan;
+          let best=null,bd=1e18; for (const b of last.buckets){const dd=Math.abs(b.price-price); if(dd<bd){bd=dd;best=b;}}
+          if(!best){hide();return;}
+          const tot=best.long_usd+best.short_usd;
+          html = `<div><span class="k">price</span> <b>${fmtPx(best.price)}</b></div>`
+            + `<div><span class="k">long</span> <b style="color:#3fd07f">${fmtUsd(best.long_usd)}</b></div>`
+            + `<div><span class="k">short</span> <b style="color:#ff6f66">${fmtUsd(best.short_usd)}</b></div>`
+            + (tot>0?`<div><span class="k">long share</span> <b>${pct(best.long_usd/tot)}</b></div>`:"");
+        }
+        tip.innerHTML = html; tip.style.display="block";
+        const wr=wrap.getBoundingClientRect();
+        let tx=cxp-wr.left+14, ty=cyp-wr.top+14;
+        if (tx+tip.offsetWidth>wrap.clientWidth) tx=cxp-wr.left-tip.offsetWidth-14;
+        if (ty+tip.offsetHeight>wrap.clientHeight) ty=cyp-wr.top-tip.offsetHeight-14;
+        tip.style.left=Math.max(0,tx)+"px"; tip.style.top=Math.max(0,ty)+"px";
+      };
+      canvas.addEventListener("mousemove",(e)=>show(e.clientX,e.clientY));
+      canvas.addEventListener("mouseleave",hide);
+      const onT=(e)=>{if(!e.touches||!e.touches.length)return;e.preventDefault();show(e.touches[0].clientX,e.touches[0].clientY);};
+      canvas.addEventListener("touchstart",onT,{passive:false});
+      canvas.addEventListener("touchmove",onT,{passive:false});
+      canvas.addEventListener("touchend",hide);
+    }
+
+    async function load() {
+      const my = ++reqId;
+      banner("proof-loading", "loading " + (LABEL[coin]||coin) + " long/short…");
+      try {
+        const r = await fetch(`${API}/charts/long-short/${encodeURIComponent(coin)}?days=${DEX_TREND_DAYS}`,
+          { cache:"no-store", signal: AbortSignal.timeout(20000) });
+        if (my !== reqId) return;
+        if (!r.ok) { banner("proof-error", "error " + r.status + (last?" — showing previous":"")); return; }
+        const d = await r.json();
+        if (my !== reqId) return;
+        render(d);
+        banner("proof-ok", d.primary_source === "cot" ? "CFTC COT · weekly" : "live · real on-chain");
+      } catch (e) {
+        if (my !== reqId) return;
+        banner("proof-error", "fetch failed" + (last?" — showing previous, retrying…":" — retrying…"));
+      }
+    }
+
+    function start() {
+      buildCoins(); bindHover(); sel(); load();
+      timer = setInterval(load, REFRESH_MS);
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) { clearInterval(timer); timer=null; }
+        else if (!timer) { load(); timer=setInterval(load, REFRESH_MS); }
+      });
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeT);
+        resizeT = setTimeout(() => { if (last) render(last); }, 150);
+      });
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+    else start();
+  })();
+  </script>  </main> <footer class="foot-en"> <div class="inner"> <div class="cols"> <nav aria-label="Use it"> <strong>Use it</strong> <a href="/check">Check a trade</a> <a href="/signals">Crypto signals</a> <a href="/proof">Public record</a> <a href="/charts">Charts</a> <a href="/pro">n0brains Pro</a> <a href="/pricing">Pricing</a> </nav> <nav aria-label="For AI agents"> <strong>For AI agents</strong> <a href="/agents">Agent guide</a> <a href="/docs/mcp">MCP server</a> <a href="/docs/x402">Pay per call</a> <a href="/liquidation-map-api">Liquidation map API</a> <a href="/llms.txt">llms.txt</a> <a href="/auth.md">auth.md</a> </nav> <nav aria-label="Build"> <strong>Build</strong> <a href="/docs/">API reference</a> <a href="/docs/quickstart">Quickstart</a> <a href="/docs/cli">Command line</a> <a href="/docs/strategies">Playbooks</a> <a href="https://api.n0brains.com/openapi.json">OpenAPI file</a> <a href="https://github.com/sbynode-ux/n0brains-mcp">GitHub</a> </nav> <nav aria-label="Read"> <strong>Read</strong> <a href="/data">Data sources</a> <a href="/intel">Market intel</a> <a href="/blog">Blog</a> <a href="/podcast">Podcast</a> <a href="/changelog">Changelog</a> <a href="/rss.xml">RSS</a> </nav> <nav aria-label="Company"> <strong>Company</strong> <a href="/about">About</a> <a href="/contact">Contact</a> <a href="/status">Status</a> <a href="/press">Press</a> <a href="/terms">Terms</a> <a href="/privacy">Privacy</a> </nav> </div> <div class="footer-socials"> <a href="https://x.com/n0brainsai" target="_blank" rel="noopener noreferrer" aria-label="n0brains on X" title="X / Twitter"> <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644z"></path></svg> </a> <a href="https://t.me/n0brainssignals" target="_blank" rel="noopener noreferrer" aria-label="n0brains on Telegram" title="Telegram"> <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg> </a> <a href="https://www.instagram.com/n0brainsai" target="_blank" rel="noopener noreferrer" aria-label="n0brains on Instagram" title="Instagram"> <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"></path></svg> </a> <a href="https://www.youtube.com/@n0brainsai" target="_blank" rel="noopener noreferrer" aria-label="n0brains on YouTube" title="YouTube"> <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg> </a> </div> <p class="fine">Analytical content, not financial advice. n0brains provides market data for information only. It is not personalized to you and is not a recommendation to buy, sell, hold, or size any position. See <a href="/terms">terms</a> §8. <a href="mailto:support@n0brains.com">support@n0brains.com</a></p> <p class="fine">© 2026 n0brains.com</p> </div> </footer> <script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.BANlkwwQ.js"></script> <script type="module" src="/_astro/PageMark.astro_astro_type_script_index_0_lang.Bz1Fa9NL.js"></script> </body></html>

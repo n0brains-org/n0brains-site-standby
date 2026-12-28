@@ -1,0 +1,1 @@
+import{m as a}from"./pagemark.CPg5dbxe.js";try{navigator.webdriver||fetch(a(location.pathname,location.search,document.referrer,location.hostname),{cache:"no-store",keepalive:!0}).catch(()=>{})}catch{}

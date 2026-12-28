@@ -1,0 +1,31 @@
+name: Publish the standby copy
+# A copy of n0brains.com, ready to take the domain if the real repository cannot publish (n0brains-ops#617).
+# Search engines stay out until the repository variable LIVE is 1.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Keep search engines out while this is only the standby
+        if: vars.LIVE != '1'
+        run: printf 'User-agent: *\nDisallow: /\n' > site/robots.txt
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: d
+        uses: actions/deploy-pages@v4

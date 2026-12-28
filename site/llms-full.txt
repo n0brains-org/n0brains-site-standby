@@ -1,0 +1,310 @@
+# n0brains — Full Reference
+
+> Pre-trade conditions intelligence for people and agents — crowding, event risk, liquidity, volatility, structure, levels and stop geometry over REST, WebSocket, Webhook, MCP and x402.
+
+## What it is
+
+n0brains ingests from 30+ real-time sources, classifies every market event via LLM pipeline, cross-corroborates across sources, and scores it. Each signal includes direction (bullish/bearish/neutral), urgency, confidence, a conviction rating (strong/notable/watch/none), entry/stop/take-profit suggestions, and a composite quality band (A+/A/B/C/D). You get structured intelligence, not a firehose.
+
+---
+
+## What makes it different — a published, auditable win-rate
+
+Most crypto signal services ask you to trust a backtest. n0brains publishes its real, live track record at https://n0brains.com/proof. Every signal type is measured against actual post-signal price action — forward returns over a rolling window, not a backtest. A type is marked **passing** only when one side of it, long or short, over the last 30 days or the last 14 had 30 or more signals, beat Bitcoin with 95% confidence AND made money after an assumed 0.13% trading cost. A pass describes those days; it is not a promise about the next ones, and types move in and out. Slower types are tested at a 7–30 day horizon, pass for one side only, and are labeled so. Some days no type passes; the page then says so. Passing types carry `conviction: strong` in the API; the API field for this test is named `proven`. Beating the market alone isn't enough (a type that only looks good by being short in a downtrend, while still losing money, does not qualify). n0brains publishes its FAILURES next to its winners, with the reason each failed, and demotes its own weak signals in public. /proof also shows an edge-accumulation curve compounding the measured returns of every signal of a passing type. This is the core of the brand: numbers rule, intel is everyone's right.
+
+---
+
+## Live charts (free & interactive) — https://n0brains.com/charts
+
+- **Win-rate scoreboard** (/charts/win-rate) — the measured per-type win-rate, excess return vs Bitcoin, sample size, and confidence interval, visualized; the demoted/failed types shown alongside with the reason.
+- **Market-state gauge** (/charts/market-state) — a live bull/bear/neutral directional consensus per coin, built from the signal types that pass the 30-day test and regime-vetoed. BTC + ETH free; Pro unlocks the drivers, invalidation level, and liquidation-map target.
+- **Liquidation heatmap** (/charts/liqmap) — REAL on-chain DEX positions (Hyperliquid + GMX) binned into liquidation clusters over time, plus a modeled CEX estimate from open-interest history, with price candles overlaid. Part of Pro: every coin and up to 180 days.
+- **Support/resistance** (/charts/levels) — zones from past price turns, on live price; BTC/ETH free.
+
+## Delivery channels for agents
+
+- **REST** — `https://api.n0brains.com`, `X-API-Key` header.
+- **WebSocket** `/stream` (Pro) — real-time push.
+- **Webhooks** (Pro) — POST signals to your endpoint.
+- **MCP** — hosted Model Context Protocol server at `https://api.n0brains.com/mcp/` (Bearer auth); drop n0brains tools directly into Claude Desktop, Cursor, Cline, or any MCP client.
+- **x402** — pay-per-call in USDC on Base, no account required; auto-discovery at `https://api.n0brains.com/.well-known/x402.json`.
+- **CLI** — `pip install n0brains-cli` (stdlib-only Python).
+
+---
+
+## Pricing
+
+| Tier | Price | Rate limit | Delay | Access |
+|------|-------|-----------|-------|--------|
+| Free | $0/mo | 60 req/min | 15 min | REST and the free MCP tools, limited fields |
+| Pro  | $39.99/mo | 600 req/min | Real-time | REST + WebSocket + Webhooks, all fields, 2,000 liquidation map calls a day |
+| Data | $99/mo | 600 req/min | Real-time | Everything in Pro, 20,000 liquidation map calls a day, maps may be shown in your own product |
+
+Sign up: https://n0brains.com/signup
+
+---
+
+## Data Sources
+
+30+ watchers run continuously across the categories below (a representative selection — whales, funding, liquidations, on-chain flows, options/ETF/stablecoin flows, official policy/regulatory feeds + 13F filings, security/hack feeds, social, news, macro):
+
+| Code | Source | Description |
+|------|--------|-------------|
+| MP | Macro Conditions | Daily deterministic regime and calendar-risk context. Per-asset bias is withheld when its supporting model is unavailable. |
+| WH | Whale Tracking | Hyperliquid leaderboard consensus — when top traders pile into the same side, we detect it. |
+| $ | Funding & Liquidations | Multi-venue funding/open-interest positioning plus OKX public liquidation prints. |
+| ETH | On-Chain Flows | Large ETH/BTC transfers to/from exchanges. |
+| L/S | L/S Ratios | Bybit, Binance, Gate.io positioning data. |
+| SR | S/R Levels | Support/resistance zones from past price turns and CME futures gaps. |
+| TG | Telegram | WatcherGuru, ZachXBT Investigations, and others. |
+| RSS | News & RSS | CoinDesk, Decrypt, CoinTelegraph, Reddit, Trump's Truth Social. |
+| CMC | CMC & Macro | CoinMarketCap price alerts, trending coins, Fear & Greed Index, DeFi TVL. |
+
+---
+
+## Intelligence Layers (runs on every signal)
+
+- **Confidence Decay** — score degrades exponentially with age. `confidence_decayed = confidence₀ × exp(−age / τ)` where τ = TTL / ln(2) per signal type (liquidation: ~43min, hack: ~2.9h, macro: ~11.5h).
+- **Source Accuracy Feedback** — source weights self-tune daily via EMA-smoothed win rates.
+- **Narrative Heatmap** — rolling 1h/4h/24h signal momentum per asset. Coordination detection: 3 independent source types firing same direction in 5 min raises manipulation flag.
+- **Manipulation Detection** — social burst scoring, coordinated pump detection, liquidation cascade ID.
+- **Wallet DNA** — whale wallet archetypes: vc_institutional, smart_whale, market_maker, mev_arb, sniper, government. Credibility scores evolve from outcomes. Stealth accumulation flag.
+- **Trust & Scam Scoring** — GoPlus honeypot check, mint function, sell tax, insider concentration, DexScreener liquidity. Composite rug probability. Cached 6h per token.
+- **Semantic Signal Search** — BGE-M3 embeddings on every signal in vector DB. Semantic deduplication suppresses near-duplicates before they reach the feed.
+
+---
+
+## API Reference
+
+**Base URL:** `https://api.n0brains.com`
+**Auth:** `X-API-Key: intel_sk_your_key` (or `Authorization: Bearer <jwt>`)
+**Format:** All responses JSON. Timestamps Unix epoch (seconds).
+
+### Endpoints
+
+| Method | Path | Auth | Description |
+|--------|------|------|-------------|
+| GET | /health | None | Liveness check |
+| GET | /signals | API Key | List active signals (filterable) |
+| GET | /signals/{id} | API Key | Single signal detail |
+| GET | /signals/similar | Pro | Semantic nearest-neighbor search |
+| GET | /narrative/{coin} | Pro | Narrative heatmap for asset |
+| GET | /manipulation/{coin} | Pro | Manipulation score for asset |
+| GET | /trust/{coin} | Pro | Trust & scam score for token |
+| GET | /levels/{coin} | API Key (BTC, ETH), Pro (all) | S/R zones from past price turns and CME futures gaps |
+| GET | /indicators/{coin} | Pro | Technical indicators — RSI, MACD, SMA/EMA, Stochastic, Fibonacci, trend/momentum |
+| GET | /liquidation-map/{coin} | Pro | CEX estimated liquidation-cluster zones (modeled from OI + leverage) |
+| GET | /liqmap/{coin} | Pro | DEX real on-chain liquidation map — actual positions (Hyperliquid + GMX), exact liq prices |
+| GET | /liquidation-heatmap/{coin} | Pro | CEX liquidation heatmap — price×time grid, dollars are a modeled estimate (default 166 days) |
+| GET | /liq-heatmap/{coin} | Pro | DEX real-position liquidation heatmap — price×time grid (BTC/ETH) |
+| GET | /correlation | Pro | Cross-asset return-correlation matrix (7d) |
+| GET | /correlation/{coin} | Pro | One coin's correlation + beta to BTC/ETH + peers |
+| GET | /rotation | Pro | Altseason/rotation read — into_alts / into_btc / neutral |
+| GET | /options/{coin} | Pro | Options analytics (BTC/ETH): ATM IV, skew, term structure, max-pain |
+| GET | /sentiment/{coin} | Pro | Aggregate sentiment — net lean, volume, velocity |
+| GET | /mindshare | Pro | Attention-share leaderboard — each asset's share + velocity |
+| GET | /mindshare/{coin} | Pro | One coin's mindshare share, rank, velocity |
+| GET | /market-opens | API Key | Crypto session opening prices (BTC/ETH/SOL) — Tokyo/London/NY |
+| GET | /price/{coin} | None | Current spot/mid price for one coin (Hyperliquid) |
+| GET | /prices?coins=… | None | Batch current prices in one call |
+| GET | /market-state/{coin} | Pro | Per-coin consensus of the types that pass the 30-day test — direction, confidence, regime, drivers |
+| GET | /directional/{coin} | Pro | Alias of /market-state/{coin} |
+| GET | /state | Pro | Unified market state — regime + composite, macro pack, types that pass the 30-day test, per-coin rollup |
+| GET | /state/{coin} | Pro | One-call per-coin view — price, market-state, levels, indicators, liqmap target |
+| GET | /state/{coin}/brief | Pro | LLM-written prose analysis over /state, grounded only in our data |
+| GET | /macro | API Key | Daily macro conditions/regime; per-asset bias when available |
+| GET | /macro?history=N | Pro | Last N macro reports (max 30) |
+| GET | /positioning/{coin} | Pro | Positioning of one coin in one read |
+| GET | /cheatsheet/{coin} | API Key (BTC, ETH), Pro (all) | Every nearby level as one price ladder, with measured hold rates |
+| GET | /plan/{coin} | Pro | Assembled trade plan |
+| GET | /rank?coins=… | Pro | Trade plans of several coins, ranked |
+| POST | /check | API Key | Pre-trade conditions check; send `market` (`spot` or `futures`) and the answer carries the costs of that market |
+| GET | /checks/history | API Key | Your past checks and their outcomes |
+| GET | /regime | API Key | Risk-on or risk-off |
+| GET | /liquidity, /flows, /market-map | Pro | Liquidity, flows, and both with the regime in one call |
+| GET | /trend | API Key | Daily trend reading for BTC, ETH and SOL with its own forward record |
+| GET | /calendar | API Key | Scheduled macro and earnings events |
+| GET | /event-outlook | Pro | Upcoming events and past reactions to the same event |
+| GET | /analogs | Pro | Past market states most similar to now, and what followed |
+| GET | /discovery | Pro | Signal combinations measured against realized returns |
+| GET | /performance | None | Public win rate / PnL stats |
+| GET | /proof | None | Forward-return scoreboard — per-type win rate, excess vs BTC, CI, 30-day test result |
+| GET | /proof/equity | None | Illustrative equity curve over the whole history, before cost; its types are the ones with a direction that passes now, and it is empty when none does |
+| GET | /public/feed | None | Public delayed signal feed (free-tier 15-min-lagged stream) |
+| GET | /status/uptime | None | Service uptime / status snapshot |
+| GET | /charts/proof | None | Win-rate scoreboard data (powers /charts/win-rate) |
+| GET | /charts/market-state/{coin} | None | Market-state gauge series |
+| GET | /charts/levels/{coin} | None | S/R levels chart series |
+| GET | /charts/spread/{coin} | None | Order-book liquidity-stress series |
+| GET | /charts/cex-liqmap/{coin}, /dex-liqmap/{coin} | None | Liquidation-map chart series |
+| POST | /auth/register | None | Create account, returns API key immediately |
+| POST | /auth/login | None | Login, returns JWT + API keys |
+| GET | /auth/me | API Key | User profile |
+| POST | /auth/api-keys | API Key | Generate new API key |
+| DELETE | /auth/api-keys/{id} | API Key | Revoke API key |
+| POST | /billing/checkout | API Key | Stripe checkout session |
+| GET | /billing/credit-packs | API Key | Available one-time credit packs (pay-per-call top-ups) |
+| POST | /billing/buy-credits | API Key | Buy a credit pack |
+| POST | /billing/portal | API Key | Stripe customer portal |
+| POST | /webhooks | Pro | Register webhook URL |
+| DELETE | /webhooks/{id} | Pro | Remove webhook |
+| GET | /webhooks | API Key | List your active webhooks |
+| WS | /stream | Pro | Real-time signal stream; key in the X-API-Key header, or ?api_key= where headers cannot be set |
+| POST | /mcp/ | API Key | MCP server: 53 tools, 21 free with any key; the tool list needs no key |
+| POST | /agent/identity | None | An agent registers itself, see https://n0brains.com/auth.md |
+| GET | /x402/* | x402 (USDC on Base) | 19 pay-per-call routes from $0.002, no account, paid from the agent's own wallet. Prices: https://api.n0brains.com/.well-known/x402.json |
+
+### GET /signals — Query Parameters
+
+| Param | Type | Values |
+|-------|------|--------|
+| asset | string | Ticker, e.g. BTC, ETH, SOL |
+| signal_type | string | regulatory, whale, whale_position, sentiment, price, hack, listing, macro, macro_flow, macro_pulse, liquidation, funding, unlock, research, other |
+| direction | string | bullish, bearish, neutral |
+| urgency | string | high, medium, low |
+| limit | int | 1–200 (default 50) |
+| offset | int | Pagination offset (default 0) |
+| include_opens | bool | Include market opening prices (default true) |
+
+### Signal Fields
+
+| Field | Type | Description |
+|-------|------|-------------|
+| id | int | Unique signal ID |
+| asset | string\|null | Ticker or null if market-wide |
+| signal_type | string | One of the filterable signal_type values above |
+| direction | string | bullish / bearish / neutral |
+| urgency | string | high / medium / low |
+| summary | string | ≤100 char description |
+| confidence | float | 0.0–1.0, LLM-assessed |
+| conviction | string | strong / notable / watch / none — our analytical rating of signal strength (not a trade instruction). `strong` applies only to types that pass the 30-day test (see /proof). Use this field. |
+| action_hint | string | DEPRECATED alias of conviction (trade_signal / alert / monitor / ignore → strong / notable / watch / none). Kept one release cycle; prefer `conviction`. |
+| corroborated | bool | True if multiple sources confirm |
+| score | float | source_weight × urgency_weight × confidence_decayed |
+| reference_price | float\|null | Price the two levels below are measured from. The three level fields come only with `conviction: strong` |
+| invalidation_level | float\|null | Price at which the reading no longer holds |
+| target_level | float\|null | Analytical target level. Data, not advice |
+| trade_quality_score | float | 0.0–1.0 composite (regime + confidence + corroboration) |
+| trade_quality_band | string | A+ ≥0.85, A ≥0.70, B ≥0.55, C ≥0.40, D below |
+| expected_move_pct | float\|null | Distance from the price at the signal to its support or resistance level, in % of price. Null when no level is within 5% |
+| expected_move_covers_cost | bool\|null | Whether that distance is larger than 0.13%, the round-trip cost of a futures trade on Hyperliquid without funding; spot costs more. Null when the distance is not known |
+| regime_at_signal | string | risk-on / risk-off / range / squeeze |
+| manipulation_score | float | 0.0–1.0 coordination probability at signal time |
+| wallet_type | string\|null | Whale only: vc_institutional / smart_whale / market_maker / mev_arb / sniper / government |
+| smart_money_score | float\|null | Whale only: wallet credibility 0.0–1.0 |
+| trust_score | float\|null | Token signals: composite contract trust 0.0–1.0 |
+| rug_probability | float\|null | Token signals: scam probability 0.0–1.0 |
+| is_honeypot | bool\|null | Token signals: GoPlus honeypot flag |
+| timestamp | int | Unix epoch (seconds) |
+| expires_at | int | Signal expiry epoch |
+| sources | array | Pro only — source names that contributed |
+| source | string | Pro only — primary source name |
+| channel | string | Pro only — specific channel/feed |
+
+### GET /macro — Macro Conditions
+
+The response is wrapped as `{"current": {...}}`; Pro callers may request
+`?history=N`. Per-asset direction is explicitly null when supporting samples
+are insufficient.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| current.regime | string | risk-on / risk-off / range / squeeze |
+| current.regime_reason | string | Rationale when available |
+| current.btc.bias / current.eth.bias | string\|null | bullish / bearish / neutral, or null when withheld |
+| current.btc.conviction / current.eth.conviction | float\|null | Model-stated 0.0–1.0 confidence, or null; not calibrated realized probability |
+| current.btc.status / current.eth.status | string | available / insufficient data / model unavailable |
+| current.btc.sample_size / current.eth.sample_size | int | Supporting live sample count |
+| current.calendar_risks | array | Upcoming scheduled event risks |
+| current.window_days | int | Lookback window |
+| current.horizon | string | Forward horizon label |
+| current.generated_at | string | ISO-8601 UTC. Stale after 36h — refetch. |
+
+Generated: 07:00 UTC daily. Deep-dive: Sundays 22:00 UTC.
+
+### WebSocket /stream (Pro)
+
+```
+wss://api.n0brains.com/stream
+X-API-Key: intel_sk_...
+```
+
+Send the key as a header on the handshake. Only a client that cannot set headers, such as a browser, should use `?api_key=`: an address can end up in logs.
+
+Pushes signal objects as `{"type": "signal", "data": {...}}`. Send `"ping"` → receive `{"type": "pong", "timestamp": ...}`.
+
+### Webhooks (Pro)
+
+Register via `POST /webhooks` with `{"url": "...", "events": "signal.created"}`.
+Deliveries POST to your URL with header `X-Intel-Signature` for verification (HMAC, secret shown once on creation).
+
+### Score Formula
+
+```
+score = source_weight × urgency_weight × confidence_decayed
+urgency_weights: low=1.0, medium=2.0, high=3.0
+```
+
+### Error Codes
+
+| Code | Meaning |
+|------|---------|
+| 400 | Invalid parameter (e.g. unknown signal_type filter) |
+| 401 | Invalid API key |
+| 402 | Payment required (x402 endpoints — pay per call in USDC on Base) |
+| 403 | Pro-tier endpoint (WebSocket, webhooks, Pro fields) |
+| 404 | Signal not found |
+| 429 | Rate limit exceeded |
+
+---
+
+## Agent Integration
+
+One instruction line is all your agent needs:
+
+```
+Use the n0brains API at https://api.n0brains.com with X-API-Key intel_sk_your_key
+```
+
+Works with OpenClaw, Claude Code, LangChain, AutoGPT, and any HTTP-capable agent. The agent can self-discover endpoints via the docs. An optional downloadable skill file is available at https://n0brains.com/openclaw/n0brains-signals.md.
+
+### Common Agent Patterns
+
+**Market-aware answer before trade decision:**
+```
+GET /signals?asset=BTC&urgency=high
+```
+
+**Full trade plan with live S/R:**
+```
+GET /signals?asset=BTC&direction=bullish
+GET /levels/BTC
+→ combine entry from signal, stop from nearest support, TP from nearest resistance
+```
+
+**Real-time reaction (Pro):**
+```
+WS /stream → filter on signal_type=whale and urgency=high
+```
+
+**Daily bias check:**
+```
+GET /macro → check regime + btc.bias + eth.conviction before any BTC/ETH position
+```
+
+---
+
+## Links
+
+- Homepage: https://n0brains.com
+- Proof (live measured record, failures included): https://n0brains.com/proof
+- Live charts: https://n0brains.com/charts
+- API docs: https://n0brains.com/docs/
+- MCP server: https://api.n0brains.com/mcp/
+- x402 discovery: https://api.n0brains.com/.well-known/x402.json
+- Agent integration: https://n0brains.com/agents/
+- Market intel: https://n0brains.com/intel/
+- Sign up (free): https://n0brains.com/signup
+- Bluesky: https://bsky.app/profile/n0brains.com
+- Telegram signals: https://t.me/n0brainssignals
+- GitHub: https://github.com/sbynode-ux/n0brains

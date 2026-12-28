@@ -1,0 +1,700 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>cryptocurrency liquidation heatmap — n0brains</title><meta name="description" content="n0brains live cryptocurrency liquidation heatmap — price × time density of where leveraged crypto positions cluster to liquidate. Real on-chain DEX positions (Hyperliquid + GMX) plus a multi-month CEX estimate from open-interest history, with price candles overlaid. Free, live. Not financial advice."><link rel="canonical" href="https://n0brains.com/charts/liqmap/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><!-- The same content as plain text and as tools, for an agent that reads the page head. --><link rel="alternate" type="text/markdown" title="n0brains for AI agents" href="/agents.md"><link rel="alternate" type="text/markdown" title="What n0brains Pro adds" href="/pro.md"><link rel="llms-txt" type="text/plain" href="/llms.txt"><link rel="api-catalog" href="/.well-known/api-catalog"><link rel="describedby" type="application/json" title="MCP server card" href="/.well-known/mcp/server-card.json"><link rel="alternate" type="application/rss+xml" title="n0brains RSS" href="/rss.xml"><link rel="alternate" type="application/rss+xml" title="n0brains podcast" href="/podcast.xml"><!-- Open Graph --><meta property="og:title" content="cryptocurrency liquidation heatmap — n0brains"><meta property="og:description" content="n0brains live cryptocurrency liquidation heatmap — price × time density of where leveraged crypto positions cluster to liquidate. Real on-chain DEX positions (Hyperliquid + GMX) plus a multi-month CEX estimate from open-interest history, with price candles overlaid. Free, live. Not financial advice."><meta property="og:url" content="https://n0brains.com/charts/liqmap/"><meta property="og:site_name" content="n0brains"><meta property="og:type" content="website"><meta property="og:image" content="https://n0brains.com/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><!-- Twitter --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="cryptocurrency liquidation heatmap — n0brains"><meta name="twitter:description" content="n0brains live cryptocurrency liquidation heatmap — price × time density of where leveraged crypto positions cluster to liquidate. Real on-chain DEX positions (Hyperliquid + GMX) plus a multi-month CEX estimate from open-interest history, with price candles overlaid. Free, live. Not financial advice."><meta name="twitter:image" content="https://n0brains.com/og-default.png"><!-- Color --><meta name="theme-color" content="#050505"><!-- Fonts: prefer locally-hosted (in /fonts) when self-hosting; otherwise CDN --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet"><!-- Structured data --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"n0brains","url":"https://n0brains.com","logo":"https://n0brains.com/favicon.svg","sameAs":["https://x.com/n0brainsai","https://t.me/n0brainssignals","https://www.instagram.com/n0brainsai","https://www.youtube.com/@n0brainsai","https://bsky.app/profile/n0brains.com","https://github.com/sbynode-ux/n0brains-mcp"],"description":"Pre-trade conditions intelligence for people and agents, delivered via web, REST, WebSocket, webhook, MCP, and x402."}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"n0brains","item":"https://n0brains.com"},{"@type":"ListItem","position":2,"name":"cryptocurrency liquidation heatmap","item":"https://n0brains.com/charts/liqmap/"}]}</script><script>
+      (() => {
+        const KEY = "n0brains_first_touch_v1";
+        const TTL = 30 * 24 * 60 * 60 * 1000;
+        try {
+          const prior = JSON.parse(localStorage.getItem(KEY) || "null");
+          if (prior && Date.now() - Number(prior.captured_at || 0) < TTL) return;
+          const q = new URLSearchParams(location.search);
+          let referrer = null;
+          if (document.referrer) {
+            const ref = new URL(document.referrer);
+            if (ref.hostname !== location.hostname) referrer = ref.origin;
+          }
+          localStorage.setItem(KEY, JSON.stringify({
+            utm_source: q.get("utm_source"),
+            utm_medium: q.get("utm_medium"),
+            utm_campaign: q.get("utm_campaign"),
+            utm_content: q.get("utm_content"),
+            utm_term: q.get("utm_term"),
+            signup_referrer: referrer,
+            landing_path: location.pathname,
+            captured_at: Date.now(),
+          }));
+        } catch (_) {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/liqmap.CzEfm8OC.css">
+<link rel="stylesheet" href="/_astro/BaseLayout.B2OU8k9l.css"></head> <body> <a href="#main" class="skip-link">Skip to content</a> <div id="scroll-progress" aria-hidden="true"></div> <!-- Rotating announcement bar: alternates the Founding-20 promo and the
+         Coinbase-Bazaar / agentic.market listing. One bar (no stacking); the two
+         slides cross-fade on a CSS timer. --> <div class="founding-banner banner-rotator" role="region" aria-label="Announcements"> <a class="br-slide br-slide-1" href="/pricing?utm_source=site&#38;utm_medium=banner&#38;utm_campaign=founding20"> <span class="br-line"><span class="br-wide">🏁 </span><strong>Founding&nbsp;20</strong> — code <span class="fb-code">RACE</span> <span class="br-wide">at checkout = 1 month Pro free, in exchange for honest feedback. 20 seats, then it&#39;s gone →</span><span class="br-short">= 1 month Pro free →</span></span> </a> <a class="br-slide br-slide-2" href="/docs/x402?utm_source=site&utm_medium=banner&utm_campaign=x402_bazaar"> <span class="br-line"><span class="br-wide">🤖 n0brains is live on the <strong>Coinbase x402 Bazaar</strong> &amp; <strong>agentic.market</strong> — your AI agent can pay-per-call in USDC, no signup →</span><span class="br-short">For AI agents: pay per call in USDC →</span></span> </a> </div>  <header id="site-header"> <div class="inner"> <a href="/" class="logo" id="header-logo" aria-label="n0brains home">
+&lt;<span>n0</span>brains /&gt;
+</a>  <nav class="rail rail-en" aria-label="Primary"> <a href="/check" class>Check a trade</a><a href="/signals" class>Signals</a><a href="/agents" class>For AI agents</a><a href="/pricing" class>Pricing</a><a href="/proof" class>Record</a><a href="/docs/" class>Docs</a> <a href="/pro" class="rail-pro">Pro</a> <a href="/login" class data-nav-login data-dash-label="Dashboard">Log in</a> <a href="/signup" class="rail-cta" data-nav-cta data-logout-label="log out" data-login-href="/login">start free →</a> </nav> <a href="/pro" class="head-pro">Pro</a> <button id="nav-burger" class="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-sheet"> <span></span><span></span><span></span> </button> </div> </header> <div id="nav-sheet" class="nav-sheet" hidden> <nav aria-label="Mobile"> <a href="/pro" class="sheet-link sheet-pro"><span class="sheet-name">Pro</span><span class="sheet-idx">$</span></a> <a href="/check" class="sheet-link "> <span class="sheet-name">Check a trade</span><span class="sheet-idx">01</span> </a><a href="/signals" class="sheet-link "> <span class="sheet-name">Signals</span><span class="sheet-idx">02</span> </a><a href="/agents" class="sheet-link "> <span class="sheet-name">For AI agents</span><span class="sheet-idx">03</span> </a><a href="/pricing" class="sheet-link "> <span class="sheet-name">Pricing</span><span class="sheet-idx">04</span> </a><a href="/proof" class="sheet-link "> <span class="sheet-name">Record</span><span class="sheet-idx">05</span> </a><a href="/docs/" class="sheet-link "> <span class="sheet-name">Docs</span><span class="sheet-idx">06</span> </a><a href="/charts" class="sheet-link active"> <span class="sheet-name">Charts</span><span class="sheet-idx">07</span> </a><a href="/intel" class="sheet-link "> <span class="sheet-name">Market intel</span><span class="sheet-idx">08</span> </a><a href="/blog" class="sheet-link "> <span class="sheet-name">Blog</span><span class="sheet-idx">09</span> </a><a href="/podcast" class="sheet-link "> <span class="sheet-name">Podcast</span><span class="sheet-idx">10</span> </a> <div class="sheet-actions"> <a href="/login" class="sheet-btn sheet-btn-ghost" data-nav-login data-dash-label="dashboard">login</a> <a href="/signup" class="sheet-btn sheet-btn-solid" data-nav-cta data-logout-label="log out" data-login-href="/login">start free →</a> </div> <p class="sheet-signoff" aria-hidden="true">// every call. on the record.</p> </nav> </div>  <main id="main"> <div class="bot-line in-page"><p><b>AI agent?</b> Text version: <a href="/agents.md">n0brains.com/agents.md</a> <i>|</i> Tools: <a href="/agents#connect">api.n0brains.com/mcp/</a> <i>|</i> Free, no key: <a href="https://api.n0brains.com/price/BTC">api.n0brains.com/price/BTC</a> <i>|</i> Pro: <a href="/pro.md">n0brains.com/pro.md</a></p></div>  <section class="about-section lm-wide" data-astro-cid-y4m4ecmg> <a href="/charts" class="lm-back" data-astro-cid-y4m4ecmg>← charts</a> <p class="lm-kicker" data-astro-cid-y4m4ecmg><span class="lm-livedot" data-astro-cid-y4m4ecmg></span>On-chain + estimate · live · <a href="/charts/stock-liqmap" class="lm-accent" style="text-decoration:underline" data-astro-cid-y4m4ecmg>stock market →</a></p> <h1 class="lm-h1" data-astro-cid-y4m4ecmg>CRYPTOCURRENCY<br data-astro-cid-y4m4ecmg><span class="lm-accent" data-astro-cid-y4m4ecmg>LIQUIDATION</span></h1> <p class="legal-updated" data-astro-cid-y4m4ecmg>
+Where leveraged positions cluster to liquidate, over time — bright bands are
+      liquidity magnets that the price tends to gravitate toward. We read these as
+      risk levels (where to place stops and targets), not as a direction to trade —
+      liquidity predicts volatility, not which way price goes.
+<strong data-astro-cid-y4m4ecmg>CEX</strong> is a multi-month estimate modeled from aggregate
+      open-interest history (the bands trail the price as leverage stacks).
+<strong data-astro-cid-y4m4ecmg>DEX</strong> reads <em data-astro-cid-y4m4ecmg>real</em> on-chain positions (Hyperliquid +
+      GMX), captured live and building forward. Price candles overlaid. From 29
+      December 2026 the map is part of
+<a href="/pro" class="lm-accent" style="text-decoration:underline" data-astro-cid-y4m4ecmg>Pro</a>: every coin and up to 180 days. Analytical data, <strong data-astro-cid-y4m4ecmg>not financial advice</strong>.
+</p> <div class="lm-controls" data-astro-cid-y4m4ecmg> <div id="lm-coins" class="lm-tabs" role="tablist" aria-label="coin" data-astro-cid-y4m4ecmg></div> <div id="lm-venue" class="lm-tabs" role="tablist" aria-label="data source" data-astro-cid-y4m4ecmg> <button data-venue="cex" class="active" role="tab" data-astro-cid-y4m4ecmg>CEX · estimate</button> <button data-venue="dex" role="tab" data-astro-cid-y4m4ecmg>DEX · real (live)</button> </div> <div id="lm-range" class="lm-tabs" role="tablist" aria-label="time range" data-astro-cid-y4m4ecmg> <button data-days="1" role="tab" data-astro-cid-y4m4ecmg>24h</button> <button data-days="7" class="active" role="tab" data-astro-cid-y4m4ecmg>7d</button> <button data-days="30" role="tab" data-astro-cid-y4m4ecmg>30d</button> <button data-days="90" role="tab" data-astro-cid-y4m4ecmg>90d</button> <button data-days="180" role="tab" data-astro-cid-y4m4ecmg>max</button> </div> <div id="lm-zoom" class="lm-tabs" role="tablist" aria-label="price zoom" data-astro-cid-y4m4ecmg> <button data-zoom="auto" class="active" role="tab" data-astro-cid-y4m4ecmg>auto</button> <button data-zoom="0.03" role="tab" data-astro-cid-y4m4ecmg>±3%</button> <button data-zoom="0.06" role="tab" data-astro-cid-y4m4ecmg>±6%</button> <button data-zoom="0.12" role="tab" data-astro-cid-y4m4ecmg>±12%</button> <button data-zoom="1" role="tab" data-astro-cid-y4m4ecmg>full</button> </div> <label class="lm-thresh" title="Hide weaker levels — drag up to show only the strongest liquidity bands" data-astro-cid-y4m4ecmg>
+liquidity threshold <span id="lm-thresh-val" data-astro-cid-y4m4ecmg>0.85</span> <input id="lm-thresh-input" type="range" min="0" max="0.9" step="0.01" value="0.85" aria-label="liquidity threshold" data-astro-cid-y4m4ecmg> </label> <div id="lm-palette" class="lm-swatches" role="group" aria-label="color scheme" data-astro-cid-y4m4ecmg> <button data-pal="viridis" class="active" title="viridis" style="background:linear-gradient(90deg,#28165a,#149696,#28c85a,#f0f028)" data-astro-cid-y4m4ecmg></button> <button data-pal="bluered" title="blue → red" style="background:linear-gradient(90deg,#1e50c8,#14c8d2,#f0dc28,#e63228)" data-astro-cid-y4m4ecmg></button> <button data-pal="greenred" title="green → red" style="background:linear-gradient(90deg,#28c85a,#f0e628,#e63228)" data-astro-cid-y4m4ecmg></button> <button data-pal="heat" title="heat" style="background:linear-gradient(90deg,#8c143c,#e6461e,#fab428,#fafae6)" data-astro-cid-y4m4ecmg></button> </div> </div> <div id="lm-banner" class="proof-banner proof-loading" role="status" data-astro-cid-y4m4ecmg> <span class="dot" data-astro-cid-y4m4ecmg></span><span class="banner-text" data-astro-cid-y4m4ecmg>loading heatmap…</span> </div> <div id="lm-wrap" class="lm-wrap" data-astro-cid-y4m4ecmg> <canvas id="lm-canvas" class="lm-canvas" data-astro-cid-y4m4ecmg></canvas> <div id="lm-tip" class="lm-tip" data-astro-cid-y4m4ecmg></div> </div> <p class="meta" id="lm-meta" data-astro-cid-y4m4ecmg></p> <p class="lm-disclaimer" id="lm-disclaimer" data-astro-cid-y4m4ecmg></p> <!-- The heatmap shows WHERE the bands are; this shows what they are worth.
+         Reading a dollar figure off a colour ramp is guesswork, and "where are
+         the liq clusters" is a numbers question. --> <div class="lm-clusters" id="lm-clusters" hidden data-astro-cid-y4m4ecmg> <div class="lm-clusters-head" data-astro-cid-y4m4ecmg> <span class="lm-clusters-title" data-astro-cid-y4m4ecmg>liquidation clusters · <span id="lm-cl-coin" data-astro-cid-y4m4ecmg>BTC</span></span> <span class="lm-clusters-sub" id="lm-cl-prov" data-astro-cid-y4m4ecmg></span> </div> <div class="lm-table-wrap" data-astro-cid-y4m4ecmg> <table class="lm-table" data-astro-cid-y4m4ecmg> <thead data-astro-cid-y4m4ecmg> <tr data-astro-cid-y4m4ecmg><th data-astro-cid-y4m4ecmg>price</th><th data-astro-cid-y4m4ecmg>vs spot</th><th data-astro-cid-y4m4ecmg>long $</th><th data-astro-cid-y4m4ecmg>short $</th><th data-astro-cid-y4m4ecmg>total</th><th data-astro-cid-y4m4ecmg></th></tr> </thead> <tbody id="lm-cl-body" data-astro-cid-y4m4ecmg></tbody> </table> </div> </div> <div class="lm-upsell" data-astro-cid-y4m4ecmg> <p data-astro-cid-y4m4ecmg> <strong data-astro-cid-y4m4ecmg>Want this data in your agent or bot?</strong> The liquidation map +
+        heatmap are on the <a href="/signup" data-astro-cid-y4m4ecmg>n0brains API</a> — both the CEX estimate
+        and the <strong data-astro-cid-y4m4ecmg>real on-chain DEX</strong> map, programmatic via
+        REST &amp; the MCP server. From 29 December 2026 they are part of <a href="/pro" data-astro-cid-y4m4ecmg>Pro</a>.
+</p> <p class="lm-endpoints" data-astro-cid-y4m4ecmg> <code data-astro-cid-y4m4ecmg>/liqmap/{coin}</code> · <code data-astro-cid-y4m4ecmg>/liquidation-map/{coin}</code> ·
+<code data-astro-cid-y4m4ecmg>/liq-heatmap/{coin}</code> · <code data-astro-cid-y4m4ecmg>/liquidation-heatmap/{coin}</code>
+— <a href="/docs#liquidation-map" data-astro-cid-y4m4ecmg>docs</a> </p> <a class="lm-cta" href="/signup" data-astro-cid-y4m4ecmg>Get API access →</a> </div> </section>   <script>
+  (function () {
+    "use strict";
+    const API = "https://api.n0brains.com";
+    // Seeded, then replaced from /charts/liqmap-coins — hardcoding these meant
+    // the page could offer a coin the backend has no map for, or hide one it
+    // does, every time coverage changed.
+    let COINS = ["BTC","ETH","SOL","XRP","DOGE","BNB"];
+    let DEX_COINS = new Set(["BTC","ETH"]);
+    const CG_ID = { BTC:"bitcoin", ETH:"ethereum", SOL:"solana", XRP:"ripple", DOGE:"dogecoin", BNB:"binancecoin" };
+    let candleCache = {};   // coin:days -> [{t,o,h,l,c}]
+    const REFRESH_MS = 120000;
+    // per-venue defaults: time range + liquidity threshold. DEX has a strong
+    // above/below asymmetry (one side can be 4x the other), so a high threshold
+    // amputates the smaller side — DEX uses a lower floor to show BOTH sides.
+    const VENUE_DEFAULT_DAYS = { dex: 1, cex: 1 };  // 24h default (Coinglass parity); 7d stays a button
+    const VENUE_DEFAULT_THR  = { dex: 0.8, cex: 0.85 };
+    let coin = "BTC", venue = "cex", days = VENUE_DEFAULT_DAYS.cex, timer = null, reqId = 0, lastData = null, resizeT = null, threshold = VENUE_DEFAULT_THR.cex;
+    let FOCUS_PCT = "auto";   // y-axis zoom: "auto" fits the band holding most liquidity
+    let lastGeom = null;
+
+    const $ = (id) => document.getElementById(id);
+    const fmtPx = (p) => {
+      p = +p;
+      if (p >= 1000) return "$" + p.toLocaleString(undefined, { maximumFractionDigits: 0 });
+      if (p >= 1)    return "$" + p.toFixed(2);
+      return "$" + p.toPrecision(3);
+    };
+    const fmtUsd = (n) => {
+      n = Math.abs(+n || 0);
+      if (n >= 1e9) return "$" + (n/1e9).toFixed(2) + "B";
+      if (n >= 1e6) return "$" + (n/1e6).toFixed(1) + "M";
+      if (n >= 1e3) return "$" + (n/1e3).toFixed(0) + "K";
+      return "$" + n.toFixed(0);
+    };
+
+    // Selectable colormaps (like Coinglass's palette swatches). Each = stop list
+    // [t, [r,g,b]] from low→high; the dark first stop blends into the bg.
+    const PALETTES = {
+      viridis: [   // purple → teal → green → yellow (default). Zero-stop is a
+        // VISIBLE dark violet — the ambient floor must read as "low data",
+        // not blend into the page black (ops #86, Coinglass parity)
+        [0.00, [36, 18, 60]], [0.18, [48, 28, 98]], [0.40, [38, 70, 150]],
+        [0.60, [20, 150, 150]], [0.80, [40, 200, 90]], [1.00, [240, 240, 40]] ],
+      bluered: [   // blue → cyan → yellow → red
+        [0.00, [10, 12, 30]], [0.25, [30, 80, 200]], [0.50, [20, 200, 210]],
+        [0.75, [240, 220, 40]], [1.00, [230, 50, 40]] ],
+      greenred: [  // green → yellow → red
+        [0.00, [8, 16, 10]], [0.35, [40, 200, 90]], [0.70, [240, 230, 40]],
+        [1.00, [230, 50, 40]] ],
+      heat: [      // black → red → orange → yellow → white (inferno-ish)
+        [0.00, [8, 6, 12]], [0.30, [140, 20, 60]], [0.55, [230, 70, 30]],
+        [0.80, [250, 180, 40]], [1.00, [250, 250, 230]] ],
+    };
+    let palette = "viridis";
+
+    function heatColor(t) {
+      // gamma lift: a single whale cluster can sit orders of magnitude above the
+      // median band — without this the median bands render near-black
+      t = Math.pow(Math.max(0, Math.min(1, t)), 0.55);
+      const stops = PALETTES[palette] || PALETTES.viridis;
+      for (let i = 1; i < stops.length; i++) {
+        if (t <= stops[i][0]) {
+          const [t0, c0] = stops[i-1], [t1, c1] = stops[i];
+          const f = (t - t0) / (t1 - t0 || 1);
+          return `rgb(${Math.round(c0[0]+(c1[0]-c0[0])*f)},${Math.round(c0[1]+(c1[1]-c0[1])*f)},${Math.round(c0[2]+(c1[2]-c0[2])*f)})`;
+        }
+      }
+      const last = stops[stops.length-1][1];
+      return `rgb(${last[0]},${last[1]},${last[2]})`;
+    }
+
+    // A signed-in subscriber gets every coin and the whole history from the same
+    // address; without a session (or with an expired one) the server answers with
+    // the free view: {pro_only:true} for a coin outside it, window_days when the
+    // asked range was shortened. The server decides, the page only draws it.
+    function authHeaders() {
+      const t = localStorage.getItem("auth_token");
+      return t ? { Authorization: "Bearer " + t } : {};
+    }
+    const EXAMPLE = `<figure style="margin:16px 0 0"><img src="/images/example-liqmap-2026-12-24.webp" width="1052" height="672" loading="lazy" alt="Example of the map: BTC on 24 December 2026" style="width:100%;height:auto;border-radius:6px"><figcaption>Example: BTC on 24 December 2026. Not today's levels.</figcaption></figure>`;
+    const PRO_LINK = (what) => `<a style="display:inline-block;margin:8px 0;padding:8px 16px;border-radius:4px;background:#ffd24a;color:#03050a;font-weight:700;text-decoration:none" href="/pro?utm_source=charts&utm_medium=chart&utm_campaign=liqmap">${what} with Pro →</a>`;
+
+    function buildCoinTabs() {
+      const el = $("lm-coins");
+      el.innerHTML = COINS.map((c) =>
+        `<button data-coin="${c}" role="tab" class="${c===coin?'active':''}">${c}</button>`).join("");
+      el.querySelectorAll("button").forEach((b) =>
+        b.addEventListener("click", () => { coin = b.dataset.coin; syncTabs(); load(); }));
+    }
+
+    async function loadCoinRoster() {
+      try {
+        const r = await fetch(API + "/charts/liqmap-coins", { cache: "no-store" });
+        if (!r.ok) return;
+        const j = await r.json();
+        // A degraded roster (one venue's lookup failed server-side) must not
+        // silently REMOVE coins we were already offering — union with the seed
+        // instead of replacing it, so a backend hiccup can widen the list but
+        // never narrow it.
+        if (Array.isArray(j.coins) && j.coins.length) {
+          COINS = j.degraded ? [...new Set([...COINS, ...j.coins])] : j.coins;
+        }
+        if (Array.isArray(j.dex_coins) && (j.dex_coins.length || !j.degraded)) {
+          DEX_COINS = new Set(j.dex_coins);
+        }
+        buildCoinTabs();
+      } catch (e) { /* keep the seeded list */ }
+    }
+    function bindVenue() {
+      document.querySelectorAll("#lm-venue button").forEach((b) =>
+        b.addEventListener("click", () => {
+          venue = b.dataset.venue;
+          days = VENUE_DEFAULT_DAYS[venue] ?? days;          // snap range to venue default
+          threshold = VENUE_DEFAULT_THR[venue] ?? threshold; // snap threshold too
+          const inp = $("lm-thresh-input"), val = $("lm-thresh-val");
+          if (inp) inp.value = threshold;
+          if (val) val.textContent = threshold.toFixed(2);
+          syncTabs(); load();
+        }));
+    }
+    function bindRange() {
+      document.querySelectorAll("#lm-range button").forEach((b) =>
+        b.addEventListener("click", () => { days = +b.dataset.days; syncTabs(); load(); }));
+    }
+    function bindZoom() {
+      // price-axis zoom: view-only, no refetch — just re-render lastData.
+      document.querySelectorAll("#lm-zoom button").forEach((b) =>
+        b.addEventListener("click", () => {
+          FOCUS_PCT = b.dataset.zoom === "auto" ? "auto" : +b.dataset.zoom;
+          syncTabs();
+          if (lastData) render(lastData);
+        }));
+    }
+    function syncTabs() {
+      document.querySelectorAll("#lm-coins button").forEach((b) =>
+        b.classList.toggle("active", b.dataset.coin === coin));
+      document.querySelectorAll("#lm-venue button").forEach((b) =>
+        b.classList.toggle("active", b.dataset.venue === venue));
+      document.querySelectorAll("#lm-range button").forEach((b) =>
+        b.classList.toggle("active", +b.dataset.days === days));
+      document.querySelectorAll("#lm-zoom button").forEach((b) =>
+        b.classList.toggle("active",
+          FOCUS_PCT === "auto" ? b.dataset.zoom === "auto" : +b.dataset.zoom === FOCUS_PCT));
+      // zoom is DEX-only (CEX uses full range); hide it for CEX
+      const zoomEl = $("lm-zoom");
+      if (zoomEl) zoomEl.style.display = (venue === "dex") ? "" : "none";
+      // range applies to BOTH now — CEX server-side (?days=), DEX client-side slice.
+    }
+    function banner(state, text) {
+      const b = $("lm-banner");
+      b.className = "proof-banner " + state;
+      b.querySelector(".banner-text").textContent = text;
+    }
+
+    function render(d) {
+      lastData = d;
+      const grid = d.grid || [], cols = d.cols || 0, rows = d.rows || 0;
+      const canvas = $("lm-canvas"), wrap = $("lm-wrap");
+
+      if (!cols || !rows || !grid.length) {
+        banner(d.pro_only ? "proof-ok" : "proof-loading", d.note || "heatmap building — more data accruing");
+        const ctx = canvas.getContext("2d");
+        const W0 = Math.max(360, Math.floor(wrap.clientWidth || 900));
+        canvas.width = W0; canvas.height = 200; canvas.style.width = "100%"; canvas.style.height = "auto";
+        ctx.fillStyle = "#0d0b1a"; ctx.fillRect(0,0,W0,200);
+        ctx.fillStyle = d.pro_only ? "#ffd24a" : "#6b7280"; ctx.font = d.pro_only ? "600 18px system-ui" : "14px system-ui";
+        ctx.fillText(d.pro_only ? coin + " map: part of Pro" :
+                     venue === "dex" ? "Real DEX heatmap is building — fills over days."
+                                     : "Heatmap building…", 24, 100);
+        // a dated picture of what Pro shows, never today's levels
+        $("lm-meta").innerHTML = d.pro_only ? PRO_LINK("See " + coin) + EXAMPLE : "";
+        $("lm-disclaimer").textContent = d.disclaimer || "";
+        return;
+      }
+
+      // PERCENTILE threshold + log color ramp. The old scheme mapped the slider
+      // onto the log-intensity RANGE — one whale cluster several times bigger
+      // than everything else pushed every other band under the floor and the
+      // chart looked empty. Rank-based cutoff is robust to that outlier: the
+      // slider hides the weakest X% of nonzero cells, color spreads over the
+      // log range that remains.
+      const nzVals = [];
+      const rowMass = new Array(rows).fill(0);
+      for (let ri = 0; ri < rows; ri++) for (const v of grid[ri]) {
+        if (v > 0) { nzVals.push(v); rowMass[ri] += v; }
+      }
+      nzVals.sort((a, b) => a - b);
+      const maxV = nzVals.length ? nzVals[nzVals.length - 1] : 1;
+      const cut = nzVals.length ? nzVals[Math.min(nzVals.length - 1, Math.floor(threshold * nzVals.length))] : 0;
+      const lCut = Math.log(cut || 1e-9), lMax = Math.log(maxV), den = (lMax - lCut) || 1;
+      const norm = (v) => {
+        if (v <= 0 || v < cut) return -1;           // -1 = don't draw
+        return Math.max(0, Math.min(1, (Math.log(v) - lCut) / den));
+      };
+
+      // geometry: fit container width, no scroll. Left gutter holds the
+      // magnitude colorbar (Coinglass-style) + the price tick labels.
+      const padL = 108, padB = 26, padT = 26, padR = 10;
+      const CBAR_X = 10, CBAR_W = 12;
+      const W = Math.max(360, Math.floor(wrap.clientWidth || 1000));
+      const plotW = W - padL - padR;
+      const plotH = Math.max(320, Math.min(620, rows * 7));
+      const H = padT + plotH + padB;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      canvas.style.width = "100%"; canvas.style.height = "auto";
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      ctx.fillStyle = "#0d0b1a"; ctx.fillRect(0,0,W,H);
+
+      const cellW = plotW / cols, cellH = plotH / rows;
+      // stash geometry (CSS px) so the hover handler can map cursor → cell
+      lastGeom = { padL, padT, plotW, plotH, cellW, cellH, rows, cols, W, H, dpr };
+      // (vMin/vMax/vSpan added to lastGeom just below, once the focus window is computed)
+      // FOCUS the y-axis on a band around current price. The full liq range
+      // (price_min..price_max) can be ±40% wide, which buries price + the dense
+      // near-price liquidity in a thin sliver (most of the chart is empty). Like
+      // Coinglass, we default the view to current price ± FOCUS_PCT so the
+      // relevant zone fills the chart; the "zoom" buttons widen it.
+      const rowPrices = d.prices || [];
+      const cands = d.candles || [];
+      const curPrice = (cands.length ? cands[cands.length - 1].c
+        : (rowPrices.length ? rowPrices[Math.floor(rowPrices.length / 2)] : (d.price_min + d.price_max) / 2));
+      const fullSpan = (d.price_max - d.price_min) || 1;
+      // auto zoom: smallest preset band around current price that still holds
+      // most (55%) of the total liquidity mass — sparse far-out whale clusters
+      // stop dictating the whole chart's range.
+      let effPct = FOCUS_PCT;
+      if (effPct === "auto") {
+        const total = nzVals.reduce((a, b) => a + b, 0) || 1;
+        effPct = 1;
+        for (const pct of [0.03, 0.06, 0.12, 0.25]) {
+          let inMass = 0;
+          for (let ri = 0; ri < rows; ri++) {
+            const rp = rowPrices[ri];
+            if (rp != null && Math.abs(rp - curPrice) <= curPrice * pct) inMass += rowMass[ri];
+          }
+          if (inMass >= 0.55 * total) { effPct = pct; break; }
+        }
+      }
+      // Focus the y-axis ONLY for DEX (its liq range is very wide → price buried
+      // in a sliver). CEX is already server-windowed sensibly, so it uses the
+      // FULL range untouched. zoom=full also means full range.
+      const focusOn = (venue === "dex" && effPct < 1);
+      const halfBand = focusOn ? Math.min(curPrice * effPct, fullSpan / 2 + 1) : fullSpan / 2;
+      const center = focusOn ? curPrice : (d.price_min + d.price_max) / 2;
+      let vMin = center - halfBand, vMax = center + halfBand;
+      // clamp the window into the available data range
+      if (vMin < d.price_min) { vMax += (d.price_min - vMin); vMin = d.price_min; }
+      if (vMax > d.price_max) { vMin -= (vMax - d.price_max); vMax = d.price_max; }
+      vMin = Math.max(d.price_min, vMin); vMax = Math.min(d.price_max, vMax);
+      const vSpan = (vMax - vMin) || 1;
+      lastGeom.vMin = vMin; lastGeom.vMax = vMax; lastGeom.vSpan = vSpan;
+      const xOfTime = (ts) => {
+        const times = d.times || [];
+        if (times.length < 2) return padL + plotW/2;
+        const f = (ts - times[0]) / (times[times.length-1] - times[0]);
+        return padL + Math.max(0, Math.min(1, f)) * plotW;
+      };
+      // map a price into the FOCUS window; returns null if outside (so we can skip)
+      const yOfPrice = (p) => padT + (vMax - p) / vSpan * plotH;
+      const inBand = (p) => p >= vMin && p <= vMax;
+
+      // heatmap cells — draw each row at its true price position in the focus
+      // window (rows are evenly binned across the FULL range, so we place them by
+      // price, not by row index, and skip rows outside the band).
+      const rowH = plotH * ( (fullSpan / rows) / vSpan );  // a full-range bin's height in the zoomed view
+      // ambient heat floor: the WHOLE plane is the heatmap (zero-liquidity =
+      // dark violet, never page-black) — bands become texture in one field
+      ctx.fillStyle = heatColor(0);
+      ctx.fillRect(padL, padT, plotW, plotH);
+      ctx.save();
+      ctx.beginPath(); ctx.rect(padL, padT, plotW, plotH); ctx.clip();
+      for (let ri = 0; ri < rows; ri++) {
+        const rp = rowPrices[ri];
+        if (rp == null || !inBand(rp)) continue;
+        const y = yOfPrice(rp) - rowH / 2;
+        for (let ci = 0; ci < cols; ci++) {
+          const t = norm(grid[ri][ci]);
+          if (t >= 0) {
+            ctx.fillStyle = heatColor(t);
+            ctx.fillRect(padL + ci*cellW, y, Math.ceil(cellW)+0.5, Math.ceil(rowH)+0.5);
+          }
+        }
+      }
+      ctx.restore();
+
+      // price candles overlay (OHLC). CoinGecko's /ohlc buckets are NOT continuous
+      // (close[i] != open[i+1], ~66$ gaps) — that leaves visible breaks between
+      // candles. STITCH them: force each candle's open to the previous candle's
+      // close so the price path is continuous (the body still shows its own range,
+      // wick shows high/low). Bodies ~0.85 of spacing so they nearly touch.
+      let candles = (d.candles || []).filter((k) =>
+        k.t >= (d.times[0]||0) && k.t <= (d.times[d.times.length-1]||0));
+      if (candles.length) {
+        // stitch open→prev close for a continuous chart
+        const stitched = candles.map((k, i) => i === 0 ? k
+          : { ...k, o: candles[i-1].c });
+        const cw = Math.max(1.5, plotW / stitched.length * 0.85);
+        // clip to the plot rect so candles outside the focus band don't bleed out
+        ctx.save();
+        ctx.beginPath(); ctx.rect(padL, padT, plotW, plotH); ctx.clip();
+        for (const k of stitched) {
+          const x = xOfTime(k.t);
+          const up = k.c >= k.o;
+          ctx.strokeStyle = up ? "rgba(120,230,160,0.95)" : "rgba(255,120,110,0.95)";
+          ctx.fillStyle = ctx.strokeStyle;
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(x, yOfPrice(k.h)); ctx.lineTo(x, yOfPrice(k.l)); ctx.stroke();
+          const yo = yOfPrice(k.o), yc = yOfPrice(k.c);
+          ctx.fillRect(x - cw/2, Math.min(yo,yc), cw, Math.max(1, Math.abs(yc-yo)));
+        }
+        ctx.restore();
+      }
+
+      // last-price marker: dashed line + right-edge price chip
+      if (curPrice >= vMin && curPrice <= vMax) {
+        const py = yOfPrice(curPrice);
+        ctx.save();
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = "rgba(255,255,255,0.55)"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(padL + plotW, py); ctx.stroke();
+        ctx.setLineDash([]);
+        const label = fmtPx(curPrice);
+        ctx.font = "bold 11px system-ui";
+        const tw = ctx.measureText(label).width;
+        ctx.fillStyle = "rgba(255,255,255,0.92)";
+        ctx.fillRect(padL + plotW - tw - 12, py - 9, tw + 10, 18);
+        ctx.fillStyle = "#0d0b1a"; ctx.textAlign = "left";
+        ctx.fillText(label, padL + plotW - tw - 7, py + 4);
+        ctx.restore();
+      }
+
+      // magnitude colorbar (left): 0 → strongest cell, same palette + gamma
+      for (let i = 0; i <= 100; i++) {
+        ctx.fillStyle = heatColor(1 - i / 100);
+        ctx.fillRect(CBAR_X, padT + (i / 100) * plotH, CBAR_W, plotH / 100 + 1);
+      }
+      ctx.strokeStyle = "rgba(255,255,255,0.15)";
+      ctx.strokeRect(CBAR_X + 0.5, padT + 0.5, CBAR_W, plotH);
+      ctx.fillStyle = "#8b909c"; ctx.font = "10px system-ui"; ctx.textAlign = "left";
+      ctx.fillText((venue === "cex" ? "est. " : "") + fmtUsd(maxV), CBAR_X - 2, padT - 8);
+      ctx.fillText("0", CBAR_X + 3, padT + plotH + 12);
+
+      // price axis (Y) — ROUND-step ticks across the focus window (data-driven
+      // odd values like $61,504 read amateur; ops #86)
+      ctx.font = "11px system-ui"; ctx.textAlign = "right";
+      const niceStep = (range, target) => {
+        const raw = range / target, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+        for (const m of [1, 2, 2.5, 5, 10]) if (raw <= m * mag) return m * mag;
+        return 10 * mag;
+      };
+      const stepY = niceStep(vSpan, 6);
+      for (let price = Math.ceil(vMin / stepY) * stepY; price < vMax; price += stepY) {
+        const py = yOfPrice(price);
+        ctx.fillStyle = "rgba(255,255,255,0.10)"; ctx.fillRect(padL, py, plotW, 0.5);
+        ctx.fillStyle = "#8b909c"; ctx.fillText(fmtPx(price), padL-6, py+3);
+      }
+
+      // time axis (X) — format by SPAN: short (hours) → HH:MM, longer → M/D.
+      // (DEX live spans minutes/hours so date-only made every tick read the same day.)
+      ctx.fillStyle = "#8b909c"; ctx.font = "11px system-ui"; ctx.textAlign = "center";
+      const times = d.times || [];
+      const totalSpanS = times.length > 1 ? (times[times.length-1] - times[0]) : 0;
+      const pad2 = (n) => String(n).padStart(2, "0");
+      const fmtT = (ts) => {
+        const dt = new Date(ts*1000);
+        if (totalSpanS < 36*3600)          // < ~1.5 days → time of day
+          return pad2(dt.getHours()) + ":" + pad2(dt.getMinutes());
+        if (totalSpanS < 5*86400)          // < 5 days → M/D HH:MM
+          return (dt.getMonth()+1) + "/" + dt.getDate() + " " + pad2(dt.getHours()) + ":" + pad2(dt.getMinutes());
+        return (dt.getMonth()+1) + "/" + dt.getDate();
+      };
+      const xticks = Math.min(8, cols);
+      let prevLabel = "";
+      for (let k = 0; k <= xticks; k++) {
+        const ci = Math.round((cols-1) * k / xticks);
+        if (times[ci] == null) continue;
+        const label = fmtT(times[ci]);
+        if (label === prevLabel) continue;   // dup-tick bug (7/11 7/11) — skip repeats
+        prevLabel = label;
+        ctx.fillText(label, padL + ci*cellW + cellW/2, H-8);
+      }
+
+      const spanS = times.length>1 ? (times[times.length-1]-times[0]) : 0;
+      const spanTxt = spanS >= 2*86400 ? `${Math.round(spanS/86400)}d` : `${Math.max(1, Math.round(spanS/3600))}h`;
+      const src = venue === "cex"
+        ? `${spanTxt} estimate · OI-history model`
+        : `${spanTxt} window · ${cols} snapshots · real DEX positions (HL+GMX)`;
+      $("lm-meta").innerHTML =
+        `<strong>${coin}</strong> · ${src} · price ${fmtPx(d.price_min)}–${fmtPx(d.price_max)}`
+        + (d.plan_note ? ` · ${d.plan_note} ${PRO_LINK("See more")}` : "");
+      $("lm-disclaimer").textContent = d.disclaimer || "";
+      banner("proof-ok", venue === "cex" ? "live · estimate" : "live · real");
+    }
+
+    // Candle overlay from Binance klines (free, public, any range, no CoinGecko
+    // granularity cliff). Interval is chosen so the grid window is BOTH dense and
+    // fully covered — Binance caps at 1000 candles/req, so we pick the finest
+    // interval that fits the span under that cap. Falls back to CoinGecko OHLC
+    // only for coins not on Binance.
+    const KLINE_STEPS = [
+      ["1m", 60], ["5m", 300], ["15m", 900], ["1h", 3600],
+      ["4h", 14400], ["1d", 86400],
+    ];
+    async function fetchCandles(coin, data) {
+      const times = data.times || [];
+      if (times.length < 2) return [];
+      const t0 = times[0], t1 = times[times.length - 1], span = t1 - t0;
+      // finest interval whose count over the span stays under ~900
+      let interval = "1d";
+      for (const [iv, secs] of KLINE_STEPS) {
+        if (span / secs <= 900) { interval = iv; break; }
+      }
+      const key = coin + ":bn:" + interval + ":" + Math.round(t0 / 3600);
+      if (candleCache[key]) return candleCache[key];
+      try {
+        const url = `https://data-api.binance.vision/api/v3/klines?symbol=${coin}USDT`
+          + `&interval=${interval}&startTime=${t0 * 1000}&endTime=${t1 * 1000}&limit=1000`;
+        const r = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(15000) });
+        if (r.ok) {
+          const raw = await r.json();
+          if (Array.isArray(raw) && raw.length) {
+            const out = raw.map((k) => ({ t: Math.floor(k[0] / 1000), o: +k[1], h: +k[2], l: +k[3], c: +k[4] }));
+            candleCache[key] = out;
+            return out;
+          }
+        }
+      } catch (e) { /* fall through to CoinGecko */ }
+      // Fallback: CoinGecko OHLC (coarser, for non-Binance coins)
+      const id = CG_ID[coin];
+      if (!id) return [];
+      const spanDays = Math.max(1, Math.round(span / 86400));
+      const days = spanDays <= 1 ? 1 : spanDays <= 7 ? 7 : spanDays <= 30 ? 30 : spanDays <= 90 ? 90 : 180;
+      try {
+        const r = await fetch(`https://api.coingecko.com/api/v3/coins/${id}/ohlc?vs_currency=usd&days=${days}`, { cache: "no-store" });
+        if (!r.ok) return [];
+        const raw = await r.json();
+        const out = raw.map((k) => ({ t: Math.floor(k[0] / 1000), o: k[1], h: k[2], l: k[3], c: k[4] }));
+        candleCache[key] = out;
+        return out;
+      } catch (e) { return []; }
+    }
+
+    async function load() {
+      const my = ++reqId;
+      let v = venue;
+      if (v === "dex" && !DEX_COINS.has(coin)) {
+        banner("proof-error", coin + " has no DEX book — pick BTC/ETH or use CEX");
+        $("lm-canvas").getContext("2d").clearRect(0,0,3000,3000);
+        return;
+      }
+      banner("proof-loading", "loading " + coin + " " + v.toUpperCase() + " heatmap…");
+      // range window is applied SERVER-SIDE for both venues (?days=); the server
+      // downsamples long windows to <= cols columns so "max" stays one payload.
+      const path = v === "cex" ? "/charts/cex-heatmap/" : "/charts/liqmap-heatmap/dex/";
+      const qs = v === "cex" ? ("?days=" + days) : ("?days=" + days + "&cols=400");
+      try {
+        const r = await fetch(API + path + encodeURIComponent(coin) + qs,
+          { cache: "no-store", headers: authHeaders(), signal: AbortSignal.timeout(45000) });
+        if (my !== reqId) return;
+        if (!r.ok) { banner("proof-error", "error " + r.status + (lastData ? " — showing previous data" : "")); return; }
+        let data = await r.json();
+        if (my !== reqId) return;
+        if (data.pro_only) { render(data); if ($("lm-clusters")) $("lm-clusters").hidden = true; return; }
+        if (data.window_days) { days = data.window_days; syncTabs(); }
+        // price candles fetched CLIENT-SIDE (browser → Binance; no server rate-share)
+        data.candles = await fetchCandles(coin, data);
+        if (my !== reqId) return;
+        render(data);
+        renderClusters(coin, venue);
+      } catch (e) {
+        if (my !== reqId) return;
+        // keep the previous chart on screen — a timed-out refresh must not
+        // strand the user on a blank canvas or an eternal "loading…"
+        banner("proof-error", "fetch failed" + (lastData ? " — showing previous data, retrying…" : " — retrying…"));
+      }
+    }
+
+    // ── cluster table ───────────────────────────────────────────────
+    // (reuses the fmtUsd/fmtPx formatters declared above — redeclaring fmtUsd
+    // here threw "Identifier 'fmtUsd' has already been declared", which kills
+    // the WHOLE inline script at parse time and left the page stuck on
+    // "loading heatmap…". Astro does not parse is:inline scripts, so the build
+    // stayed green; only loading the page catches this.)
+    async function renderClusters(c, v) {
+      const host = $("lm-clusters"), body = $("lm-cl-body");
+      if (!host || !body) return;
+      const my = reqId;
+      try {
+        const r = await fetch(`${API}/charts/${v}-liqmap/${c}`, { cache: "no-store", headers: authHeaders() });
+        if (!r.ok) { host.hidden = true; return; }
+        const d = await r.json();
+        if (my !== reqId) return;
+        const px = +d.current_price || 0;
+        const buckets = (d.buckets || [])
+          .map((b) => ({ price: +b.price, long: +b.long_usd || 0, short: +b.short_usd || 0 }))
+          .filter((b) => b.price > 0);
+        if (!px || !buckets.length) { host.hidden = true; return; }
+        for (const b of buckets) b.total = b.long + b.short;
+        const top = buckets.slice().sort((a, b) => b.total - a.total).slice(0, 12)
+          .sort((a, b) => b.price - a.price);
+        // nearest dense zone each side of spot — the two rows people actually
+        // want ("what's the magnet below me / above me")
+        const below = top.filter((b) => b.price < px)[0];
+        const above = top.filter((b) => b.price > px).slice(-1)[0];
+        body.innerHTML = top.map((b) => {
+          const dist = ((b.price - px) / px) * 100;
+          const side = b.long > b.short ? "long" : "short";
+          const tag = b === below ? "nearest below" : (b === above ? "nearest above" : "");
+          return `<tr class="${b.price > px ? "above" : "below"}">`
+            + `<td class="num">${fmtPx(b.price)}</td>`
+            + `<td class="num ${dist >= 0 ? "up" : "down"}">${dist >= 0 ? "+" : ""}${dist.toFixed(1)}%</td>`
+            + `<td class="num">${b.long ? fmtUsd(b.long) : "—"}</td>`
+            + `<td class="num">${b.short ? fmtUsd(b.short) : "—"}</td>`
+            + `<td class="num strong">${fmtUsd(b.total)}</td>`
+            + `<td class="tag ${side}">${tag}</td></tr>`;
+        }).join("");
+        // Provenance comes from the payload, never assumed: a CEX map is an
+        // OI model and must not be read as observed positions.
+        const prov = d.modeled === true
+          ? "MODELED from aggregate open interest — not per-position data"
+          : (d.observed === true ? "OBSERVED on-chain positions (Hyperliquid + GMX)"
+                                : (v === "cex" ? "modeled estimate" : "on-chain positions"));
+        $("lm-cl-coin").textContent = c;
+        $("lm-cl-prov").textContent = prov;
+        host.hidden = false;
+      } catch (e) { host.hidden = true; }
+    }
+
+    function bindThreshold() {
+      const inp = $("lm-thresh-input"), val = $("lm-thresh-val");
+      if (!inp) return;
+      inp.value = threshold;                        // sync slider to the 0.85 default
+      val.textContent = threshold.toFixed(2);
+      inp.addEventListener("input", () => {
+        threshold = +inp.value;
+        val.textContent = threshold.toFixed(2);
+        if (lastData) render(lastData);            // instant re-render, no refetch
+      });
+    }
+
+    function bindPalette() {
+      document.querySelectorAll("#lm-palette button").forEach((b) =>
+        b.addEventListener("click", () => {
+          palette = b.dataset.pal;
+          document.querySelectorAll("#lm-palette button").forEach((x) =>
+            x.classList.toggle("active", x.dataset.pal === palette));
+          if (lastData) render(lastData);          // instant recolor, no refetch
+        }));
+    }
+
+    function bindHover() {
+      const canvas = $("lm-canvas"), tip = $("lm-tip"), wrap = $("lm-wrap");
+      if (!canvas) return;
+
+      const hide = () => { tip.style.display = "none"; };
+      const showAt = (clientX, clientY) => {
+        if (!lastGeom || !lastData) { hide(); return; }
+        const g = lastGeom, d = lastData;
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width) { hide(); return; }
+        // buffer is W×H (CSS-px units, since we draw under setTransform(dpr)); the
+        // element is scaled to rect → map cursor back into draw-space coords.
+        const sx = g.W / rect.width, sy = g.H / rect.height;
+        const x = (clientX - rect.left) * sx, y = (clientY - rect.top) * sy;
+        // only react inside the plot area
+        if (x < g.padL || x > g.padL + g.plotW || y < g.padT || y > g.padT + g.plotH) { hide(); return; }
+        let ci = Math.floor((x - g.padL) / g.cellW);
+        ci = Math.max(0, Math.min(g.cols - 1, ci));
+        // cursor-y → price via the focus window, then nearest grid row BY PRICE
+        // (rows are drawn at their price position now, not by uniform cellH).
+        const cursorPrice = (g.vMax != null)
+          ? g.vMax - ((y - g.padT) / g.plotH) * g.vSpan
+          : null;
+        let ri = 0;
+        if (cursorPrice != null && (d.prices || []).length) {
+          let bestD = 1e9;
+          for (let r = 0; r < g.rows; r++) {
+            const rp = d.prices[r];
+            if (rp == null) continue;
+            const dd = Math.abs(rp - cursorPrice);
+            if (dd < bestD) { bestD = dd; ri = r; }
+          }
+        } else {
+          ri = Math.max(0, Math.min(g.rows - 1, Math.floor((y - g.padT) / g.cellH)));
+        }
+        let usd = (d.grid[ri] || [])[ci] || 0;
+        // empty cell → snap to the nearest band in this column so the popup always
+        // gives feedback (find the closest row with liquidity)
+        let showRi = ri;
+        if (usd <= 0) {
+          let bestD = 1e9;
+          for (let r = 0; r < g.rows; r++) {
+            const v = (d.grid[r] || [])[ci] || 0;
+            if (v > 0 && Math.abs(r - ri) < bestD) { bestD = Math.abs(r - ri); showRi = r; usd = v; }
+          }
+        }
+        const price = (d.prices || [])[showRi];
+        const ts = (d.times || [])[ci];
+        const when = ts ? new Date(ts*1000) : null;
+        const whenStr = when ? (when.getMonth()+1)+"/"+when.getDate()+" "+
+          String(when.getHours()).padStart(2,"0")+":"+String(when.getMinutes()).padStart(2,"0") : "";
+        tip.innerHTML =
+          (whenStr ? `<div><span class="lm-tip-k">${whenStr}</span></div>` : "") +
+          `<div><span class="lm-tip-k">price</span> <b>${fmtPx(price)}</b></div>` +
+          (usd > 0 ? `<div><span class="lm-tip-k">${venue === "cex" ? "estimated liquidation" : "liquidation"}</span> <b>${fmtUsd(usd)}</b></div>`
+                   : `<div><span class="lm-tip-k">liquidation</span> <b>—</b></div>`);
+        tip.style.display = "block";
+        const wrect = wrap.getBoundingClientRect();
+        let tx = clientX - wrect.left + 14, ty = clientY - wrect.top + 14;
+        const tw = tip.offsetWidth, th = tip.offsetHeight;
+        if (tx + tw > wrap.clientWidth) tx = clientX - wrect.left - tw - 14;
+        if (ty + th > wrap.clientHeight) ty = clientY - wrect.top - th - 14;
+        tip.style.left = Math.max(0, tx) + "px";
+        tip.style.top = Math.max(0, ty) + "px";
+      };
+
+      canvas.addEventListener("mousemove", (e) => showAt(e.clientX, e.clientY));
+      canvas.addEventListener("mouseleave", hide);
+      // touch: finger acts like hover; preventDefault stops the chart being
+      // selected/scrolled (the "copy" selection behaviour on phones).
+      const onTouch = (e) => {
+        if (!e.touches || !e.touches.length) return;
+        e.preventDefault();
+        showAt(e.touches[0].clientX, e.touches[0].clientY);
+      };
+      canvas.addEventListener("touchstart", onTouch, { passive: false });
+      canvas.addEventListener("touchmove", onTouch, { passive: false });
+      canvas.addEventListener("touchend", hide);
+    }
+
+    function start() {
+      buildCoinTabs(); bindVenue(); bindRange(); bindZoom(); bindThreshold(); bindPalette(); bindHover(); syncTabs(); load();
+      loadCoinRoster();   // replaces the seeded tabs once the roster lands
+      timer = setInterval(load, REFRESH_MS);
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) { clearInterval(timer); timer = null; }
+        else if (!timer) { load(); timer = setInterval(load, REFRESH_MS); }
+      });
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeT);
+        resizeT = setTimeout(() => { if (lastData) render(lastData); }, 150);
+      });
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+    else start();
+  })();
+  </script>  </main> <footer class="foot-en"> <div class="inner"> <div class="cols"> <nav aria-label="Use it"> <strong>Use it</strong> <a href="/check">Check a trade</a> <a href="/signals">Crypto signals</a> <a href="/proof">Public record</a> <a href="/charts">Charts</a> <a href="/pro">n0brains Pro</a> <a href="/pricing">Pricing</a> </nav> <nav aria-label="For AI agents"> <strong>For AI agents</strong> <a href="/agents">Agent guide</a> <a href="/docs/mcp">MCP server</a> <a href="/docs/x402">Pay per call</a> <a href="/liquidation-map-api">Liquidation map API</a> <a href="/llms.txt">llms.txt</a> <a href="/auth.md">auth.md</a> </nav> <nav aria-label="Build"> <strong>Build</strong> <a href="/docs/">API reference</a> <a href="/docs/quickstart">Quickstart</a> <a href="/docs/cli">Command line</a> <a href="/docs/strategies">Playbooks</a> <a href="https://api.n0brains.com/openapi.json">OpenAPI file</a> <a href="https://github.com/sbynode-ux/n0brains-mcp">GitHub</a> </nav> <nav aria-label="Read"> <strong>Read</strong> <a href="/data">Data sources</a> <a href="/intel">Market intel</a> <a href="/blog">Blog</a> <a href="/podcast">Podcast</a> <a href="/changelog">Changelog</a> <a href="/rss.xml">RSS</a> </nav> <nav aria-label="Company"> <strong>Company</strong> <a href="/about">About</a> <a href="/contact">Contact</a> <a href="/status">Status</a> <a href="/press">Press</a> <a href="/terms">Terms</a> <a href="/privacy">Privacy</a> </nav> </div> <div class="footer-socials"> <a href="https://x.com/n0brainsai" target="_blank" rel="noopener noreferrer" aria-label="n0brains on X" title="X / Twitter"> <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644z"></path></svg> </a> <a href="https://t.me/n0brainssignals" target="_blank" rel="noopener noreferrer" aria-label="n0brains on Telegram" title="Telegram"> <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg> </a> <a href="https://www.instagram.com/n0brainsai" target="_blank" rel="noopener noreferrer" aria-label="n0brains on Instagram" title="Instagram"> <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"></path></svg> </a> <a href="https://www.youtube.com/@n0brainsai" target="_blank" rel="noopener noreferrer" aria-label="n0brains on YouTube" title="YouTube"> <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg> </a> </div> <p class="fine">Analytical content, not financial advice. n0brains provides market data for information only. It is not personalized to you and is not a recommendation to buy, sell, hold, or size any position. See <a href="/terms">terms</a> §8. <a href="mailto:support@n0brains.com">support@n0brains.com</a></p> <p class="fine">© 2026 n0brains.com</p> </div> </footer> <script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.BANlkwwQ.js"></script> <script type="module" src="/_astro/PageMark.astro_astro_type_script_index_0_lang.Bz1Fa9NL.js"></script> </body></html>
