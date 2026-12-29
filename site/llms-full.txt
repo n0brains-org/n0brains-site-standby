@@ -96,6 +96,7 @@ Sign up: https://n0brains.com/signup
 | GET | /liquidation-map/{coin} | Pro | CEX estimated liquidation-cluster zones (modeled from OI + leverage) |
 | GET | /liqmap/{coin} | Pro | DEX real on-chain liquidation map — actual positions (Hyperliquid + GMX), exact liq prices |
 | GET | /liquidation-heatmap/{coin} | Pro | CEX liquidation heatmap — price×time grid, dollars are a modeled estimate (default 166 days) |
+| GET | /liquidation-heatmaps | Pro | The same heatmaps for 1 to 20 coins in one call (?coins=BTC,ETH). Each map counts as one call |
 | GET | /liq-heatmap/{coin} | Pro | DEX real-position liquidation heatmap — price×time grid (BTC/ETH) |
 | GET | /correlation | Pro | Cross-asset return-correlation matrix (7d) |
 | GET | /correlation/{coin} | Pro | One coin's correlation + beta to BTC/ETH + peers |

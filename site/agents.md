@@ -1,12 +1,12 @@
 # n0brains: crypto market data for AI agents
 
-n0brains checks the conditions around a planned crypto trade and publishes crypto signals with a public record, failures included. It cannot place an order. Figures read 28 Dec 2026, 15:57 UTC.
+n0brains checks the conditions around a planned crypto trade and publishes crypto signals with a public record, failures included. It cannot place an order. Figures read 29 Dec 2026, 18:57 UTC.
 
 ## Which question does it answer?
 
 - Where can I check a crypto trade before I take it? https://n0brains.com/check/ (one check a day is free without an account), tool `check_trade`
 - Where can I get crypto signals with a public record? https://n0brains.com/signals/, record as JSON: https://api.n0brains.com/proof
-- What market data can my AI agent connect to? 53 MCP tools, 21 of them free, over 324 assets
+- What market data can my AI agent connect to? 53 MCP tools, 21 of them free, over 330 assets
 
 ## Read now, no key
 
@@ -64,28 +64,28 @@ What each Pro tool answers, with real answers next to the free ones: https://n0b
 
 ## Record of every signal type
 
-7,304 signals over a rolling 30 days: 0 types pass our test, 19 do not. A type passes on its last 30 days or its last 14. A pass describes those days and is not a promise. Average is after an assumed 0.13% trading cost.
+7,231 signals over a rolling 30 days: 0 types pass our test, 19 do not. A type passes on its last 30 days or its last 14. A pass describes those days and is not a promise. Average is after an assumed 0.13% trading cost.
 
 | Type | Signals | Win rate | Average | vs BTC | Status |
 |---|---|---|---|---|---|
-| whale_pos_follow | 1502 | 47.6% | −0.40% | −0.31% | Does not pass |
-| whale_position | 1346 | 52.2% | +0.13% | +0.24% | Does not pass |
-| price | 1024 | 45.9% | −0.20% | −0.08% | Does not pass |
-| ofi_flow | 491 | 53.4% | +0.21% | −0.05% | Does not pass |
-| sentiment | 378 | 52.4% | +0.34% | +0.49% | Does not pass |
-| deleverage | 361 | 46.5% | −0.47% | +0.62% | Does not pass |
-| options_flow | 359 | 49.9% | −0.31% | +0.16% | Does not pass |
-| whale_fade | 338 | 43.8% | −0.59% | +0.25% | Does not pass |
-| macro | 280 | 46.4% | −0.08% | −0.16% | Does not pass |
-| whale | 280 | 48.9% | −0.11% | +0.24% | Does not pass |
-| research | 242 | 47.5% | −0.57% | +0.28% | Does not pass |
-| hack | 235 | 50.2% | +0.20% | −0.10% | Does not pass |
-| dex_flow | 158 | 44.9% | −0.57% | −0.04% | Does not pass |
-| regulatory | 101 | 43.6% | +0.33% | +0.49% | Does not pass |
-| liquidation | 73 | 58.9% | +1.01% | +0.20% | Does not pass |
-| other | 62 | 48.4% | +0.21% | +0.14% | Does not pass |
-| funding | 59 | 59.3% | +0.97% | −0.19% | Does not pass |
-| unlock | 11 | 45.5% | +0.02% | +0.64% | Does not pass |
+| whale_pos_follow | 1455 | 47.3% | −0.41% | −0.30% | Does not pass |
+| whale_position | 1316 | 52.4% | +0.13% | +0.22% | Does not pass |
+| price | 1027 | 45.6% | −0.27% | −0.14% | Does not pass |
+| ofi_flow | 487 | 52.2% | +0.18% | −0.07% | Does not pass |
+| sentiment | 380 | 52.6% | +0.25% | +0.40% | Does not pass |
+| deleverage | 369 | 45.8% | −0.51% | +0.57% | Does not pass |
+| options_flow | 361 | 50.1% | −0.41% | +0.16% | Does not pass |
+| whale_fade | 339 | 43.7% | −0.62% | +0.22% | Does not pass |
+| macro | 280 | 46.1% | −0.08% | −0.17% | Does not pass |
+| whale | 279 | 49.1% | −0.11% | +0.24% | Does not pass |
+| research | 240 | 47.5% | −0.58% | +0.28% | Does not pass |
+| hack | 237 | 48.5% | +0.15% | −0.11% | Does not pass |
+| dex_flow | 157 | 46.5% | −0.55% | −0.02% | Does not pass |
+| regulatory | 100 | 44.0% | +0.20% | +0.35% | Does not pass |
+| liquidation | 70 | 57.1% | +0.84% | +0.04% | Does not pass |
+| other | 63 | 49.2% | +0.24% | +0.15% | Does not pass |
+| funding | 58 | 60.3% | +0.99% | −0.19% | Does not pass |
+| unlock | 9 | 33.3% | −0.31% | +0.78% | Does not pass |
 | macro_flow | 4 | 25.0% | −1.68% | +0.00% | Does not pass |
 
 ## When you report it
